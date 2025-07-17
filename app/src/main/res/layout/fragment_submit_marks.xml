@@ -1,6 +1,151 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-</LinearLayout>
+    <!-- Background Images -->
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="60dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-120dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <!-- Main Content Scrollable -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Header Text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Submit your marks"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textColor="#0F421F"
+                android:layout_marginTop="155dp"
+                android:layout_gravity="center_horizontal" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Select the subjects you are currently enrolled in from the dropbox menus and enter the most recent marks you have received for them. Select the submit button to submit your marks."
+                android:fontFamily="@font/poppins_regular"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:textColor="#0F421F" />
+
+            <!-- SUBJECT + MARK INPUT ROW -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="20dp"
+                android:gravity="top">
+
+                <!-- SUBJECT COLUMN -->
+                <LinearLayout
+                    android:layout_width="200dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="SUBJECT:"
+                        android:textSize="17sp"
+                        android:layout_marginBottom="4dp"
+                        android:textColor="#0F421F" />
+
+                    <!-- Spinner with Arrow -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:background="@drawable/rounded_transparent_grey">
+
+                        <Spinner
+                            android:id="@+id/spinner_subject"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="36dp"
+                            android:background="@android:color/transparent"
+                            android:spinnerMode="dropdown"
+                            android:popupBackground="#FFFFFF" />
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/baseline_keyboard_arrow_down_24"
+                            android:tint="#0F421F"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="10dp" />
+                    </RelativeLayout>
+                </LinearLayout>
+
+                <!-- MARK COLUMN -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="8dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="MARK:"
+                        android:textSize="17sp"
+                        android:layout_marginBottom="4dp"
+                        android:textColor="#0F421F" />
+
+                    <EditText
+                        android:id="@+id/edit_mark"
+                        android:layout_width="match_parent"
+                        android:layout_height="45dp"
+                        android:background="@drawable/rounded_transparent_grey"
+                        android:hint="%"
+                        android:inputType="number"
+                        android:textColor="#000000"
+                        android:textSize="18sp"
+                        android:gravity="center"
+                        android:fontFamily="@font/poppins_regular" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

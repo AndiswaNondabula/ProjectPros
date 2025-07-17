@@ -1,3 +1,65 @@
 <resources>
     <string name="app_name">CareerPath</string>
+
+    <string-array name="subject_list">
+        <item>Select Subject</item>
+        <item></item>
+        <!-- Languages -->
+        <item>English Home Language</item>
+        <item>English First Additional Language</item>
+        <item>Afrikaans Home Language</item>
+        <item>Afrikaans First Additional Language</item>
+        <item>IsiXhosa Home Language</item>
+        <item>IsiXhosa First Additional Language</item>
+        <item>IsiZulu Home Language</item>
+        <item>IsiZulu First Additional Language</item>
+        <item>Sesotho Home Language</item>
+        <item>Sesotho First Additional Language</item>
+        <item>Setswana Home Language</item>
+        <item>Setswana First Additional Language</item>
+        <item>Xitsonga Home Language</item>
+        <item>Xitsonga First Additional Language</item>
+        <item>Tshivenda Home Language</item>
+        <item>Tshivenda First Additional Language</item>
+
+        <!-- Core -->
+        <item>Mathematics</item>
+        <item>Mathematical Literacy</item>
+        <item>Life Orientation</item>
+
+        <!-- Sciences -->
+        <item>Physical Sciences</item>
+        <item>Life Sciences</item>
+        <item>Agricultural Sciences</item>
+        <item>Computer Applications Technology (CAT)</item>
+        <item>Information Technology (IT)</item>
+
+        <!-- Commerce -->
+        <item>Accounting</item>
+        <item>Business Studies</item>
+        <item>Economics</item>
+
+        <!-- Humanities -->
+        <item>Geography</item>
+        <item>History</item>
+        <item>Religion Studies</item>
+
+        <!-- Arts -->
+        <item>Visual Arts</item>
+        <item>Dramatic Arts</item>
+        <item>Music</item>
+        <item>Dance Studies</item>
+
+        <!-- Practical / Technical -->
+        <item>Consumer Studies</item>
+        <item>Hospitality Studies</item>
+        <item>Tourism</item>
+        <item>Agricultural Management Practices</item>
+        <item>Engineering Graphics and Design (EGD)</item>
+        <item>Mechanical Technology</item>
+        <item>Electrical Technology</item>
+        <item>Civil Technology</item>
+        <item>Technical Mathematics</item>
+        <item>Technical Sciences</item>
+    </string-array>
 </resources>
