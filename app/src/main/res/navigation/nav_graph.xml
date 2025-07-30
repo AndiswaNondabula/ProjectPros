@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homePageFragment">
+
+    <fragment
+        android:id="@+id/homePageFragment"
+        android:name="com.example.careerpath.HomePageFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home_page">
+        <action
+            android:id="@+id/action_homePageFragment_to_submitMarksFragment"
+            app:destination="@id/submitMarksFragment" />
+        <action
+            android:id="@+id/action_homePageFragment_to_createQuizFragment"
+            app:destination="@id/createQuizFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/submitMarksFragment"
+        android:name="com.example.careerpath.SubmitMarksFragment"
+        android:label="Submit Marks"
+        tools:layout="@layout/fragment_submit_marks">
+        <action
+            android:id="@+id/action_submitMarksFragment_to_updateMarksFragment"
+            app:destination="@id/updateMarksFragment" />
+        <action
+            android:id="@+id/action_submitMarksFragment_to_createQuizFragment"
+            app:destination="@id/createQuizFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/updateMarksFragment"
+        android:name="com.example.careerpath.UpdateMarksFragment"
+        android:label="Update Marks"
+        tools:layout="@layout/fragment_update_marks">
+        <action
+            android:id="@+id/action_updateMarksFragment_to_submitMarksFragment"
+            app:destination="@id/submitMarksFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/createQuizFragment"
+        android:name="com.example.careerpath.CreateQuizFragment"
+        android:label="Create Quiz"
+        tools:layout="@layout/fragment_create_quiz">
+        <action
+            android:id="@+id/action_createQuizFragment_to_submitMarksFragment"
+            app:destination="@id/submitMarksFragment" />
+    </fragment>
+
+
+
+
+
+</navigation>

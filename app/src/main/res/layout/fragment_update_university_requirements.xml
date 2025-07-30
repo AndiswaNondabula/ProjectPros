@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".UpdateUniversityRequirementsFragment">
+
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="60dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-120dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <ScrollView
+        android:id="@+id/form_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="800dp"
+        android:layout_marginTop="220dp"
+        android:layout_marginBottom="50dp"
+        android:layout_alignParentTop="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="30dp"
+            android:paddingRight="30dp"
+            android:orientation="vertical"
+            >
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Update university requirements"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textSize="20sp"
+                android:gravity="center_horizontal"
+                android:layout_marginBottom="15dp"
+                />
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SELECT THE COURSE ID:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+            <RelativeLayout
+                android:layout_width="350dp"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:layout_marginBottom="16dp">
+
+                <Spinner
+                    android:id="@+id/spinner_course_id"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:popupBackground="#FFFFFF"
+                    android:padding="8dp"
+                    android:spinnerMode="dropdown"/>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/baseline_keyboard_arrow_down_24"
+                    app:tint="#0F421F"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp" />
+            </RelativeLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="REQUIRED APS:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+            <EditText
+                android:id="@+id/editText_required_aps"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:hint="Enter the required APS"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="15dp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SELECT THE REQUIRED SUBJECTS:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <RelativeLayout
+                    android:layout_width="280dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/rounded_transparent_grey"
+                    android:layout_marginBottom="16dp">
+
+                    <Spinner
+                        android:id="@+id/spinner_required_subjects"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:popupBackground="#FFFFFF"
+                        android:padding="8dp"
+                        android:spinnerMode="dropdown"/>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/baseline_keyboard_arrow_down_24"
+                        app:tint="#0F421F"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp" />
+                </RelativeLayout>
+
+
+                <ImageButton
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:src="@drawable/ic_add_24"
+                    android:background="@null"
+                    android:layout_marginStart="20dp"/>
+
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Does the university have a required mark for a subject?"
+                android:fontFamily="@font/poppins_regular"
+                android:paddingLeft="10dp"
+                android:paddingRight="10dp"
+                android:textColor="#0F421F"
+                android:textSize="16sp"
+                android:layout_marginBottom="8dp"/>
+
+            <RadioButton
+                android:id="@+id/radioButton_update_req_yes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Yes"
+                android:textSize="18sp"
+                android:buttonTint="#0F421F"
+                android:fontFamily="@font/poppins_regular"/>
+
+            <RadioButton
+                android:id="@+id/radioButton_update_req_no"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="No"
+                android:textSize="18sp"
+                android:buttonTint="#0F421F"
+                android:fontFamily="@font/poppins_regular"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INSERT THE MARK:"
+                android:textColor="#0F421F"
+                android:textSize="18sp"
+                android:fontFamily="@font/poppins_regular"
+                android:layout_marginBottom="8dp"/>
+
+            <EditText
+                android:id="@+id/editText_required_mark"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:hint="Enter the required mark"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="15dp"
+                />
+
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                style="@android:style/Widget.Button"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Create"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textSize="18sp"
+                android:background="@drawable/create_button"
+                android:layout_marginBottom="15dp"
+                />
+
+
+        </LinearLayout>
+
+
+    </ScrollView>
+
+
+
+</RelativeLayout>

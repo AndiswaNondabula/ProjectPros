@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginBottom="32dp"
+    >
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:layout_width="380dp"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp"
+            android:paddingTop="24dp"
+            android:background="@drawable/rounded_background"
+            android:layout_marginBottom="10dp"
+            android:layout_gravity="center_horizontal"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            android:gravity="center_horizontal">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_take_quiz"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="Submit marks"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_update_marks"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="Update marks"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/button_view_career_options"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="Take quiz"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/careers_courses"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="Careers and courses"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:background="@drawable/rounded_submit_button"/>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="ArcTextView">
+        <attr name="arcText" format="string" />
+        <attr name="arcTextColor" format="color" />
+        <attr name="arcTextSize" format="dimension"/>
+        <attr name="font" format="reference"/>
+        <attr name="arcStyle">
+            <flag name="normal" value="0"/>
+            <flag name="bold" value="1"/>
+            <flag name="italic" value="2"/>
+        </attr>
+        <attr name="arcStartAngle" format="float"/>
+        <attr name="arcSweepAngle" format="float"/>
+    </declare-styleable>
+</resources>

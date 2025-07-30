@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Background Images -->
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="60dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-120dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <!-- Main Content Scrollable -->
+    <ScrollView
+        android:id="@+id/form_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="800dp"
+        android:layout_marginTop="220dp"
+        android:layout_marginBottom="50dp"
+        android:layout_alignParentTop="true"
+        android:clipToPadding="false"
+        >
+
+        <LinearLayout
+            android:id="@+id/row_container"
+            android:orientation="vertical"
+            android:padding="40dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            >
+
+            <!-- Header Text -->
+            <TextView
+                android:id="@+id/header_update_marks"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Update your marks"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textColor="#0F421F"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="50dp"/>
+
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_1"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_2"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_3"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_4"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_5"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_6"/>
+            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_7"/>
+
+            <!-- Submit Button -->
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/button_submit"
+                android:layout_width="300dp"
+                android:layout_height="50dp"
+                android:text="Update"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="24dp"
+                android:textColor="#FFFFFF"
+                android:textSize="18sp"
+                android:fontFamily="@font/poppins_bold"
+                android:textAllCaps="false"
+                android:background="@drawable/rounded_submit_button"/>
+
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:layout_marginBottom="32dp"
+    >
+
+    <TextView
+        android:id="@+id/question_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="QUESTION 1"
+        android:textColor="#0F421F"
+        android:fontFamily="@font/poppins_regular"
+        android:textSize="20sp"
+       />
+
+    <!-- Card and Buttons Overlay -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Bordered Card -->
+        <RelativeLayout
+            android:id="@+id/bordered_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="40dp"
+            android:paddingTop="24dp"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:background="@drawable/bordered_card"
+            android:layout_marginBottom="20dp"
+            android:layout_gravity="center_horizontal"
+            android:clipToPadding="false"
+            android:clipChildren="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="520dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="INSERT THE QUIZ QUESTION:"
+                    android:textColor="#0F421F"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="18sp"/>
+
+                <EditText
+                    android:id="@+id/editText_question"
+                    android:layout_width="330dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/rounded_transparent_grey"
+                    android:hint=" Type the question here."
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    />
+
+                <!-- Trait Section -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TRAIT BEING MEASURED:"
+                    android:textColor="#0F421F"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Select the trait being measured on the dropbox."
+                    android:fontFamily="@font/poppins_regular"
+                    android:textColor="#000000"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="2dp"/>
+
+                <RelativeLayout
+                    android:layout_width="330dp"
+                    android:layout_height="50dp"
+                    android:background="@drawable/rounded_transparent_grey"
+                    android:layout_marginBottom="16dp">
+
+                    <Spinner
+                        android:id="@+id/spinner_trait"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:popupBackground="#FFFFFF"
+                        android:padding="8dp"
+                        android:spinnerMode="dropdown"/>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/baseline_keyboard_arrow_down_24"
+                        app:tint="#0F421F"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="10dp" />
+                </RelativeLayout>
+
+                <!-- Options -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="OPTIONS:"
+                    android:textSize="18sp"
+                    android:textColor="#0F421F"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_marginBottom="8dp"/>
+
+                <RadioGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/options_group"
+                    android:orientation="vertical">
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Strongly agree"
+                        android:textSize="18sp"
+                        android:buttonTint="#0F421F"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="#0F421F"
+                        android:text="Agree"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="#0F421F"
+                        android:text="Neutral"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="#0F421F"
+                        android:text="Disagree"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/poppins_regular"/>
+
+                    <RadioButton
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:buttonTint="#0F421F"
+                        android:text="Stronly disagree"
+                        android:textSize="18sp"
+                        android:fontFamily="@font/poppins_regular"/>
+                </RadioGroup>
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Minus Button -->
+        <ImageButton
+            android:id="@+id/button_remove_question"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom|start"
+            android:layout_marginStart="40dp"
+            android:layout_marginBottom="27dp"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ic_remove"
+            app:tint="#0F421F"
+            android:elevation="6dp"
+            android:contentDescription="Remove question"/>
+
+        <!-- Plus Button -->
+        <ImageButton
+            android:id="@+id/button_add_question"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="50dp"
+            android:layout_marginBottom="27dp"
+            android:src="@drawable/ic_add_24"
+            android:background="@android:color/transparent"
+            app:tint="#0F421F"
+            android:elevation="6dp"
+            android:contentDescription="Add question"/>
+    </FrameLayout>
+</LinearLayout>

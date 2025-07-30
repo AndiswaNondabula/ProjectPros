@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="350dp"
+    android:layout_height="170dp"
+    android:layout_gravity="center"
+    android:id="@+id/submit_marks_confirmation_popup">
+
+
+    <ImageButton
+        android:id="@+id/button_close_popup"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:layout_marginStart="310dp"
+        android:contentDescription="Close popup"
+        android:padding="8dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/ic_close_popup" />
+
+    <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:layout_marginTop="5dp"
+            android:text="Your marks have been submitted successfully!"
+            android:textColor="#0F421F"
+            android:textSize="26sp" />
+
+
+</LinearLayout>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/update_subject_mark_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:layout_marginTop="0dp"
+    android:gravity="top"
+    android:layout_gravity="">
+
+    <!-- SUBJECT COLUMN -->
+    <LinearLayout
+        android:layout_width="165dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginEnd="8dp">
+
+        <TextView
+            android:id="@+id/subject_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SUBJECT:"
+            android:textSize="17sp"
+            android:textColor="#0F421F"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginBottom="4dp" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:background="@drawable/rounded_transparent_grey">
+
+            <Spinner
+                android:id="@+id/spinner_subject"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="16dp"
+                android:paddingEnd="36dp"
+                android:background="@android:color/transparent"
+                android:spinnerMode="dropdown"
+                android:popupBackground="#FFFFFF" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/baseline_keyboard_arrow_down_24"
+                app:tint="#0F421F"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp" />
+        </RelativeLayout>
+    </LinearLayout>
+
+    <!-- MARK COLUMN -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:layout_marginStart="8dp">
+
+        <TextView
+            android:id="@+id/mark_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="MARK:"
+            android:textSize="17sp"
+            android:textColor="#0F421F"
+            android:fontFamily="@font/poppins_regular"
+            android:layout_marginBottom="4dp" />
+
+        <EditText
+            android:id="@+id/edit_mark"
+            android:layout_width="60dp"
+            android:layout_height="45dp"
+            android:hint="%"
+            android:background="@drawable/rounded_transparent_grey"
+            android:inputType="number"
+            android:textColor="#000000"
+            android:textSize="18sp"
+            android:gravity="center"
+            android:fontFamily="@font/poppins_regular" />
+    </LinearLayout>
+</LinearLayout>
+
+
