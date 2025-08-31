@@ -1,8 +1,6 @@
 package com.example.careerpath;
-
 import android.graphics.Typeface;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,164 +11,267 @@ import android.widget.LinearLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
-
-import com.example.careerpath.data.db.DatabaseConnector;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import retrofit2.Call;
+import retrofit2.Response;
+
+
 
 public class UpdateMarksFragment extends Fragment {
 
-    private static final String TAG = "UpdateMarksFragment";
-    private AppCompatButton updateButn;
-    private Typeface poppinsFontRegular;
-    private Typeface poppinsFontExtraBold;
-    private TextView submissionStatusTextView;
+    private AppCompatButton updateBtn;
     private LinearLayout rowContainer;
+    private Typeface poppinsRegular, poppinsBold;
+    // Use the actual logged-in user. For now keep your test value:
 
-    private final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
-    private final List<View> staticRowRootViews = new ArrayList<>();
-    private final List<Spinner> subjectSpinners = new ArrayList<>();
-    private final List<EditText> markEditTexts = new ArrayList<>();
-
-    private String currUserId = "testUser123";
-
-    public UpdateMarksFragment() {}
-
+    private String currUsername = "testUser123";
+    public UpdateMarksFragment() { }
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            String userIdFromArgs = getArguments().getString("USER_ID_KEY");
-            if (userIdFromArgs != null && !userIdFromArgs.isEmpty()) {
-                currUserId = userIdFromArgs;
-            }
+        Bundle args = getArguments();
+
+        if (args != null) {
+            String u = args.getString("USER_ID_KEY");
+            if (u != null && !u.isEmpty()) currUsername = u;
         }
     }
+
+
 
     @Override
+
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_update_marks, container, false);
 
-        rowContainer = view.findViewById(R.id.row_container);
-        updateButn = view.findViewById(R.id.button_submit);
-
-
-        poppinsFontRegular = ResourcesCompat.getFont(requireContext(), R.font.poppins_regular);
-        poppinsFontExtraBold = ResourcesCompat.getFont(requireContext(), R.font.poppins_extrabold);
-
-        TextView headerText = view.findViewById(R.id.header_update_marks);
-        if (headerText != null && poppinsFontExtraBold != null) {
-            headerText.setTypeface(poppinsFontExtraBold);
-        }
-
-        initializeStaticRowViews(view);
-
-        updateButn.setOnClickListener(v -> handleUpdateMarks());
-
-        return view;
+        View v = inflater.inflate(R.layout.fragment_update_marks, container, false);
+        rowContainer   = v.findViewById(R.id.row_container);
+        updateBtn      = v.findViewById(R.id.button_submit);  // your Update button id
+        poppinsRegular = ResourcesCompat.getFont(requireContext(), R.font.poppins_regular);
+        poppinsBold    = ResourcesCompat.getFont(requireContext(), R.font.poppins_extrabold);
+        TextView header = v.findViewById(R.id.header_update_marks);
+        if (header != null && poppinsBold != null) header.setTypeface(poppinsBold);
+        // 1) Start with 7 rows (empty)
+        ensureAtLeastNRows(7);
+        // 2) Fetch existing marks and prefill
+        fetchAndPrefillExistingMarks();
+        // 3) Handle update click
+        updateBtn.setOnClickListener(view -> handleUpdate());
+        return v;
     }
 
-    private void initializeStaticRowViews(View rootView) {
-        int[] rowIncludeIds = {R.id.row_1, R.id.row_2, R.id.row_3, R.id.row_4, R.id.row_5, R.id.row_6, R.id.row_7};
+    /* -------------------- UI row helpers (same behavior as Submit) -------------------- */
 
-        for (int id : rowIncludeIds) {
-            View includedLayout = rootView.findViewById(id);
-            if (includedLayout != null) {
-                Spinner spinner = includedLayout.findViewById(R.id.spinner_subject);
-                EditText editText = includedLayout.findViewById(R.id.edit_mark);
+    private void ensureAtLeastNRows(int n) {
+        while (countRowsWithControls() < n) {
+            addRow();
+        }
+        updatePlusMinusVisibility();
+    }
 
-                ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(), R.array.subject_list, android.R.layout.simple_spinner_item);
-                adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-                spinner.setAdapter(adapter);
+    private void addRow() {
 
-                subjectSpinners.add(spinner);
-                markEditTexts.add(editText);
-                staticRowRootViews.add(includedLayout);
+        View rowView = LayoutInflater.from(requireContext()).inflate(R.layout.subject_mark_row, rowContainer, false);
+
+        // Adapter + fonts
+        Spinner spinner = rowView.findViewById(R.id.spinner_subject);
+        EditText mark   = rowView.findViewById(R.id.edit_mark);
+        TextView sLbl   = rowView.findViewById(R.id.subject_label);
+        TextView mLbl   = rowView.findViewById(R.id.mark_label);
+
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(), R.array.subject_list, android.R.layout.simple_spinner_item);
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        spinner.setAdapter(adapter);
+
+        if (poppinsRegular != null) {
+            if (sLbl != null) sLbl.setTypeface(poppinsRegular);
+            if (mLbl != null) mLbl.setTypeface(poppinsRegular);
+            if (mark != null) mark.setTypeface(poppinsRegular);
+        }
+
+        ImageButton plus  = rowView.findViewById(R.id.button_add);
+        ImageButton minus = rowView.findViewById(R.id.button_remove);
+
+        if (plus != null)  plus.setOnClickListener(v -> { addRow(); updatePlusMinusVisibility(); });
+
+        if (minus != null) minus.setOnClickListener(v -> {
+            rowContainer.removeView(rowView);
+            // Always keep at least 1 row
+            if (countRowsWithControls() == 0) addRow();
+            updatePlusMinusVisibility();
+        });
+
+        // Insert row ABOVE the Update button (keep button at bottom)
+        int idx = rowContainer.indexOfChild(updateBtn);
+        if (idx == -1) rowContainer.addView(rowView);
+        else rowContainer.addView(rowView, idx);
+        updatePlusMinusVisibility();
+
+    }
+
+
+
+    private void updatePlusMinusVisibility() {
+
+        List<View> rows = getRowsWithControls();
+        int count = rows.size();
+
+        for (int i = 0; i < count; i++) {
+            View row = rows.get(i);
+            ImageButton plus  = row.findViewById(R.id.button_add);
+            ImageButton minus = row.findViewById(R.id.button_remove);
+
+            boolean isLast = (i == count - 1);
+            if (plus  != null) plus.setVisibility(isLast ? View.VISIBLE : View.GONE);
+
+            if (minus != null) {
+                // Only show "-" if you have at least 7 rows (same rule you used on Submit)
+                minus.setVisibility(isLast && count >= 7 ? View.VISIBLE : View.GONE);
             }
+
         }
+
     }
 
-    private void handleUpdateMarks() {
-        List<SubjectMarkEntry> marksToUpdate = new ArrayList<>();
-        boolean allInputsValid = true;
 
-        for (int i = 0; i < subjectSpinners.size(); i++) {
-            Spinner spinner = subjectSpinners.get(i);
-            EditText editText = markEditTexts.get(i);
 
-            String subject = spinner.getSelectedItem().toString();
-            String markStr = editText.getText().toString().trim();
+    private List<View> getRowsWithControls() {
 
-            if (subject.equals(getResources().getStringArray(R.array.subject_list)[0]) || markStr.isEmpty()) {
-                continue;
+        List<View> list = new ArrayList<>();
+
+        for (int i = 0; i < rowContainer.getChildCount(); i++) {
+
+            View child = rowContainer.getChildAt(i);
+            if (child.findViewById(R.id.button_add) != null && child.findViewById(R.id.button_remove) != null) {list.add(child);}
+        }
+        return list;
+    }
+
+    private int countRowsWithControls() {
+        return getRowsWithControls().size();
+    }
+
+    /* -------------------- Prefill existing marks -------------------- */
+
+    private void fetchAndPrefillExistingMarks() {
+        // Expecting an endpoint like: POST get_marks.php {username}
+        CareerPathApi api = RetrofitClient.get().create(CareerPathApi.class);
+        api.getMarks(new UserOnlyRequest(currUsername)).enqueue(new retrofit2.Callback<GetMarksResponse>() {
+            @Override
+            public void onResponse(Call<GetMarksResponse> call, Response<GetMarksResponse> response) {
+                if (!isAdded()) return;
+                if (response.isSuccessful() && response.body() != null && response.body().ok) {
+                    List<AcademicRecordEntry> marks = response.body().marks;
+                    if (marks == null) marks = new ArrayList<>();
+                    // Make sure we have enough rows for all existing marks
+                    ensureAtLeastNRows(Math.max(7, marks.size()));
+                    // Fill rows
+                    List<View> rows = getRowsWithControls();
+                    for (int i = 0; i < marks.size() && i < rows.size(); i++) {
+                        View row = rows.get(i);
+                        Spinner spinner = row.findViewById(R.id.spinner_subject);
+                        EditText edit   = row.findViewById(R.id.edit_mark);
+                        AcademicRecordEntry e = marks.get(i);
+                        if (spinner != null) spinner.setSelection(spinnerIndexFor(spinner, e.getSubject()));
+                        if (edit != null)    edit.setText(String.valueOf(e.getMark()));
+                    }
+                    updatePlusMinusVisibility();
+                } else {
+                    Toast.makeText(getContext(), "Could not load existing marks.", Toast.LENGTH_SHORT).show();
+                }
+
+            }
+
+            @Override
+            public void onFailure(Call<GetMarksResponse> call, Throwable t) {
+                if (!isAdded()) return;
+                Toast.makeText(getContext(), "Network error loading marks: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+
+            }
+
+        });
+
+    }
+
+    private int spinnerIndexFor(Spinner spinner, String value) {
+        if (spinner == null || value == null) return 0;
+        for (int i = 0; i < spinner.getCount(); i++) {
+            Object item = spinner.getItemAtPosition(i);
+            if (item != null && value.equalsIgnoreCase(item.toString())) return i;
+        }
+        return 0;
+    }
+
+    /* -------------------- Update (save) -------------------- */
+    private void handleUpdate() {
+
+        // Collect entries from all rows
+        List<AcademicRecordEntry> entries = new ArrayList<>();
+        String firstItem = getResources().getStringArray(R.array.subject_list)[0];
+        boolean valid = true;
+
+        for (View row : getRowsWithControls()) {
+            Spinner spinner = row.findViewById(R.id.spinner_subject);
+            EditText edit   = row.findViewById(R.id.edit_mark);
+            if (spinner == null || edit == null) continue;
+            String subject = spinner.getSelectedItem() != null ? spinner.getSelectedItem().toString() : "";
+            String markStr = edit.getText() != null ? edit.getText().toString().trim() : "";
+            if (subject.isEmpty() || subject.equals(firstItem) || markStr.isEmpty()) {
+                continue; // skip blank rows
             }
 
             try {
                 int mark = Integer.parseInt(markStr);
                 if (mark < 0 || mark > 100) {
-                    editText.setError("Enter a value between 0 and 100");
-                    allInputsValid = false;
+                    edit.setError("Enter a value between 0 and 100");
+                    valid = false;
                 } else {
-                    marksToUpdate.add(new SubjectMarkEntry(subject, mark));
+                    entries.add(new AcademicRecordEntry(subject, mark));
                 }
-            } catch (NumberFormatException e) {
-                editText.setError("Invalid number");
-                allInputsValid = false;
+
+            } catch (NumberFormatException nfe) {
+                edit.setError("Invalid number");
+                valid = false;
             }
         }
 
-        if (!allInputsValid || marksToUpdate.isEmpty()) {
+        if (!valid || entries.isEmpty()) {
             Toast.makeText(getContext(), "Please fix errors or enter at least one valid mark.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        updateMarksInDatabase(marksToUpdate);
-    }
+        // Send to the same submit endpoint you already wired (server will overwrite existing rows)
+        SubmitMarksRequest body = new SubmitMarksRequest(currUsername, entries);
+        CareerPathApi api = RetrofitClient.get().create(CareerPathApi.class);
+        api.submitMarks(body).enqueue(new retrofit2.Callback<ApiResponse>() {
+            @Override
+            public void onResponse(Call<ApiResponse> call, Response<ApiResponse> response) {
 
-    private void updateMarksInDatabase(List<SubjectMarkEntry> marksToUpdate) {
-        databaseExecutor.execute(() -> {
-            try (Connection conn = DatabaseConnector.connect()) {
-                if (conn == null) return;
+                if (!isAdded()) return;
+                if (response.isSuccessful() && response.body() != null && response.body().ok) {
+                    Integer aps = response.body().totalAPS;
+                    Toast.makeText(getContext(), "Marks updated!" + (aps != null ? " APS: " + aps : ""), Toast.LENGTH_LONG).show();
 
-                try (PreparedStatement deleteStmt = conn.prepareStatement("DELETE FROM user_marks WHERE user_id = ?")) {
-                    deleteStmt.setString(1, currUserId);
-                    deleteStmt.executeUpdate();
+                } else {
+                    String msg = (response.body() != null ? response.body().message : "Server error");
+                    Toast.makeText(getContext(), "Update failed: " + msg, Toast.LENGTH_LONG).show();
                 }
 
-                try (PreparedStatement insertStmt = conn.prepareStatement("INSERT INTO user_marks (user_id, subject_name, mark_percentage) VALUES (?, ?, ?);")) {
-                    for (SubjectMarkEntry entry : marksToUpdate) {
-                        insertStmt.setString(1, currUserId);
-                        insertStmt.setString(2, entry.getSubject());
-                        insertStmt.setInt(3, entry.getMark());
-                        insertStmt.executeUpdate();
-                    }
-                }
-
-                requireActivity().runOnUiThread(() -> Toast.makeText(getContext(), "Marks updated!", Toast.LENGTH_SHORT).show());
-
-            } catch (SQLException e) {
-                Log.e(TAG, "Error updating marks", e);
-                requireActivity().runOnUiThread(() -> Toast.makeText(getContext(), "Database error.", Toast.LENGTH_SHORT).show());
             }
+
+            @Override
+            public void onFailure(Call<ApiResponse> call, Throwable t) {
+                if (!isAdded()) return;
+                Toast.makeText(getContext(), "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
+            }
+
         });
+
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        databaseExecutor.shutdown();
-    }
 }

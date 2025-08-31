@@ -4,13 +4,10 @@
         <attr name="arcText" format="string" />
         <attr name="arcTextColor" format="color" />
         <attr name="arcTextSize" format="dimension"/>
-        <attr name="font" format="reference"/>
-        <attr name="arcStyle">
-            <flag name="normal" value="0"/>
-            <flag name="bold" value="1"/>
-            <flag name="italic" value="2"/>
-        </attr>
+        <attr name="arcRadius" format="dimension"/>
         <attr name="arcStartAngle" format="float"/>
         <attr name="arcSweepAngle" format="float"/>
+        <attr name="arcClockwise" format="boolean"/>
+        <attr name="font" format="reference"/>
     </declare-styleable>
 </resources>

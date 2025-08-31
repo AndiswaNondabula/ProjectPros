@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/create_university_options_layout"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".CreateUniversityOptionsFragment">
+
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="60dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="-170dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <ScrollView
+        android:id="@+id/scroll_view_uni"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="218dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_bold"
+                android:text="Create a university option"
+                android:textColor="#0F421F"
+                android:textSize="23sp"
+                android:gravity="center_horizontal"
+                android:paddingBottom="30dp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="INSERT UNIVERSITY NAME:"
+                android:textSize="18dp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_Name"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="CHOOSE THE UNIVERSITY TYPE:"
+                android:textSize="18dp"
+                android:textColor="#0F421F"
+                />
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:layout_marginBottom="16dp">
+
+                <Spinner
+                    android:id="@+id/spinner_uni_type"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:popupBackground="#FFFFFF"
+                    android:padding="8dp"
+                    android:spinnerMode="dropdown"/>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/baseline_keyboard_arrow_down_24"
+                    app:tint="#0F421F"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp" />
+            </RelativeLayout>
+
+
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="INSERT UNIVERSITY SUBURB:"
+                android:textSize="18sp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_UniSuburb"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="INSERT UNIVERSITY CITY:"
+                android:textSize="18sp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_UniCity"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="INSERT UNIVERSITY PROVINCE:"
+                android:textSize="18sp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_Province"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="POSTAL CODE:"
+                android:textSize="18sp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_Postal_Code"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_regular"
+                android:text="INSERT UNIVERSITY WEBSITE:"
+                android:textSize="18sp"
+                android:textColor="#0F421F"
+                />
+
+
+            <EditText
+                android:id="@+id/editText_Website"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="20dp"/>
+
+
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_save_uni"
+                style="@android:style/Widget.Button"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Save"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textSize="18sp"
+                android:background="@drawable/create_button"
+                android:layout_marginBottom="15dp"
+                />
+
+
+
+
+
+
+
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

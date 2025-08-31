@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/deleteUniversityOptionFragment"
     tools:context=".DeleteUniversityOption">
 
     <ImageView
@@ -110,24 +111,31 @@
                 android:layout_marginBottom="10dp"
                 />
 
-            <RadioButton
-                android:id="@+id/radioButton_system"
+            <RadioGroup
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="System"
-                android:textSize="20sp"
-                android:buttonTint="#0F421F"
-                android:fontFamily="@font/poppins_regular"/>
+                android:layout_height="wrap_content">
 
-            <RadioButton
-                android:id="@+id/radioButton_uni_course_option"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Univerity course option"
-                android:textSize="20sp"
-                android:buttonTint="#0F421F"
-                android:fontFamily="@font/poppins_regular"
-                android:layout_marginBottom="15dp"/>
+                <RadioButton
+                    android:id="@+id/radioButton_system"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="System"
+                    android:textSize="20sp"
+                    android:buttonTint="#0F421F"
+                    android:fontFamily="@font/poppins_regular"/>
+
+                <RadioButton
+                    android:id="@+id/radioButton_uni_course_option"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Univerity course option"
+                    android:textSize="20sp"
+                    android:buttonTint="#0F421F"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_marginBottom="15dp"/>
+
+            </RadioGroup>
+
 
 
 

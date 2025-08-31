@@ -3,8 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
-   >
+    android:id="@+id/create_uni_requirements_layout"
+    >
 
     <ImageView
         android:id="@+id/bgImage"
@@ -36,7 +36,6 @@
         android:layout_width="match_parent"
         android:layout_height="800dp"
         android:layout_marginTop="218dp"
-        android:layout_marginBottom="50dp"
         android:layout_alignParentTop="true"
         android:clipToPadding="false"
         >
@@ -45,7 +44,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="20dp"
+            android:padding="10dp"
             >
 
             <TextView
@@ -59,11 +58,13 @@
                 android:paddingBottom="15dp"
                 />
 
+
+
             <include layout="@layout/create_university_course_requirement_section" android:id="@+id/row_1"/>
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/button_submit"
-                android:layout_width="300dp"
+                android:layout_width="370dp"
                 android:layout_height="50dp"
                 android:text="Save"
                 android:layout_gravity="center_horizontal"

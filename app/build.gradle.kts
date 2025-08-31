@@ -32,6 +32,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+
     }
     kotlinOptions {
         jvmTarget = "11"
@@ -40,7 +41,20 @@ android {
 
 dependencies {
 
-    implementation ("mysql:mysql-connector-java:8.0.33")
+
+
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("com.google.code.gson:gson:2.10.1")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+
+    implementation ("androidx.appcompat:appcompat:1.7.0")
+    implementation("com.google.android.material:material:1.12.0")
+    implementation("androidx.constraintlayout:constraintlayout:2.1.4")
+    implementation("androidx.navigation:navigation-fragment:2.7.7")
+    implementation("androidx.navigation:navigation-ui:2.7.7")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)

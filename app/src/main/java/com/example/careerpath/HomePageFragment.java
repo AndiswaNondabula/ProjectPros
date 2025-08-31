@@ -65,6 +65,9 @@ public class HomePageFragment extends Fragment {
                 Navigation.findNavController(view).navigate(R.id.submitMarksFragment)
         );
 
+        welcomeText = view.findViewById(R.id.arcWelcome);
+
+
         setWelcomeText(userName);
         return view;
     }
@@ -73,6 +76,7 @@ public class HomePageFragment extends Fragment {
         if(welcomeText != null && name != null){
             String baseText = "";
             String welcomeMessage = "WELCOME, " + name.toUpperCase();
-            welcomeText.setHeader(welcomeMessage);}
+            welcomeText.setText(welcomeMessage);
+        }
     }
 }

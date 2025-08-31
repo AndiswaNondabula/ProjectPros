@@ -47,11 +47,9 @@
         <LinearLayout
             android:id="@+id/row_container"
             android:orientation="vertical"
-            android:padding="40dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            >
+            android:padding="24dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
             <!-- Header Text -->
             <TextView
@@ -66,13 +64,7 @@
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="50dp"/>
 
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_1"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_2"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_3"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_4"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_5"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_6"/>
-            <include layout="@layout/subject_mark_row_update" android:id="@+id/row_7"/>
+
 
             <!-- Submit Button -->
 

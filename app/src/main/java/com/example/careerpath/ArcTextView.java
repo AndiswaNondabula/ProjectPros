@@ -1,164 +1,158 @@
 package com.example.careerpath;
 
-
-
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.*;
-        import android.util.AttributeSet;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.text.TextUtils;
+import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
+import androidx.annotation.Nullable;
 
-import androidx.core.content.res.ResourcesCompat;
+
 
 public class ArcTextView extends View {
-    private Paint textPaint;
-    private Path arcPath;
     private String text = "";
-
-    private int defaultTextColor = Color.parseColor("#0F421F");
-    private float defaultTextSize = 30f;
-    private Typeface defaulTypeface = Typeface.DEFAULT_BOLD;
-    private float defaultStartAngle = 180f;
-    private float defaultSweepAngle = 180f;
-
-    private int currTextColor;
-            private float currTextSize;
-    private Typeface currTypeface;
-    private float currStartAngle;
-    private float currSweepAngle;
+    private int textColor = 0xFFFFBC49;
+    private float textSizePx = 100f;
+    private float radiusPx = 300f;
+    private float startAngle = 200f; // degrees
+    private float sweepAngle = 140f; // degrees
+    private boolean clockwise = true;
+    private Typeface typeface = Typeface.DEFAULT;
+    private float textVOffsetPx = -4f;
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Path path = new Path();
+    private final RectF oval = new RectF();
 
     public ArcTextView(Context context) {
         super(context);
-        init();
+        init(null);
     }
 
-    public ArcTextView(Context context, AttributeSet attrs) {
+    public ArcTextView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
-        init(attrs, 0);
+        init(attrs);
     }
 
-    public ArcTextView(Context context, AttributeSet attrs, int defStyleAttr) {
+    public ArcTextView(Context context, @Nullable AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        init(attrs, defStyleAttr);
+        init(attrs);
     }
 
-    private void init(AttributeSet attrs, int defStyleAttr) {
-        textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        arcPath = new Path();
 
-        final TypedArray a = getContext().obtainStyledAttributes(attrs, R.styleable.ArcTextView, defStyleAttr, 0);
 
-        String xmlText = a.getString(R.styleable.ArcTextView_arcText);
-        text = (xmlText != null) ? xmlText : "WELCOME";
+    private void init(@Nullable AttributeSet attrs) {
 
-        currTextColor = a.getColor(R.styleable.ArcTextView_arcTextColor, defaultTextColor);
-        currTextSize = a.getDimension(R.styleable.ArcTextView_arcTextSize, defaultTextSize);
+        if (attrs != null) {
+            TypedArray a = getContext().obtainStyledAttributes(attrs, R.styleable.ArcTextView);
+            text = a.getString(R.styleable.ArcTextView_arcText);
+            textColor = a.getColor(R.styleable.ArcTextView_arcTextColor, textColor);
+            textSizePx = a.getDimension(R.styleable.ArcTextView_arcTextSize, textSizePx);
+            radiusPx = a.getDimension(R.styleable.ArcTextView_arcRadius, radiusPx);
+            startAngle = a.getFloat(R.styleable.ArcTextView_arcStartAngle, startAngle);
+            sweepAngle = a.getFloat(R.styleable.ArcTextView_arcSweepAngle, sweepAngle);
+            clockwise = a.getBoolean(R.styleable.ArcTextView_arcClockwise, true);
+            a.recycle();
 
-        int style = a.getInt(R.styleable.ArcTextView_arcStyle, Typeface.BOLD);
-        int fontId = a.getResourceId(R.styleable.ArcTextView_font, 0);
-
-        if(fontId!=0){
-            try{
-                currTypeface = ResourcesCompat.getFont(getContext(), fontId);
-                if(currTypeface != null && style != Typeface.NORMAL){
-                    currTypeface = Typeface.create(currTypeface, style);
-                }
-                else if(currTypeface == null){
-                    currTypeface = Typeface.create(Typeface.DEFAULT, style);
-                }}
-            catch (Exception e){
-                currTypeface = Typeface.create(Typeface.DEFAULT, style);
-            }
         }
+        paint.setStyle(Paint.Style.FILL);
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setColor(textColor);
+        paint.setTextSize(textSizePx);
+        paint.setTypeface(typeface);
 
-        else{currTypeface = Typeface.create(defaulTypeface, style);}
-
-        if (currTypeface == null) currTypeface = defaulTypeface; // Final fallback
-
-        currStartAngle = a.getFloat(R.styleable.ArcTextView_arcStartAngle, defaultStartAngle);
-        currSweepAngle = a.getFloat(R.styleable.ArcTextView_arcSweepAngle, defaultSweepAngle);
-
-        a.recycle(); // Important!
-
-        // Apply initial paint settings
-        textPaint.setColor(currTextColor);
-        textPaint.setTextSize(currTextSize);
-        textPaint.setTypeface(currTypeface);
-        textPaint.setTextAlign(Paint.Align.CENTER); // Center text on path for better control
     }
 
-    private void init() {
-        textPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        textPaint.setColor(Color.parseColor("#0F421F"));
-        textPaint.setTextSize(30f);
-        textPaint.setTypeface(Typeface.create(Typeface.DEFAULT_BOLD, Typeface.BOLD));
-        textPaint.setAntiAlias(true);
-        arcPath = new Path();
+
+
+    public void setText(String t) {
+        text = t;
+        invalidate();
+        requestLayout();
     }
+
+    public void setTextColorInt(int c){
+        textColor = c;
+        paint.setColor(c);
+        invalidate();
+    }
+    public void setTextSizePx(float px){
+        textSizePx = px;
+        paint.setTextSize(px);
+        invalidate();
+        requestLayout();
+    }
+    public void setRadiusDp(float dp){ setRadiusPx(dp * getResources().getDisplayMetrics().density); }
+    public void setRadiusPx(float px){
+        radiusPx = px;
+        invalidate();
+        requestLayout();
+    }
+
+    public void setTypeface(Typeface tf){
+        typeface = tf;
+        paint.setTypeface(tf);
+        invalidate();
+    }
+    public void setStartAngle(float a){
+        startAngle = a;
+        invalidate();
+    }
+    public void setSweepAngle(float a){
+        sweepAngle = a;
+        invalidate();
+    }
+    public void setClockwise(boolean c){
+        clockwise = c;
+        invalidate();
+    }
+
+    public void setTextVOffsetPx(float v){
+        textVOffsetPx = v;
+        invalidate();
+    }
+
+    public void setTextSize(float size){
+        this.textSizePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, size, getResources().getDisplayMetrics());
+        paint.setTextSize(this.textSizePx);
+        invalidate();
+    }
+
+
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int width = MeasureSpec.getSize(widthMeasureSpec);
-        int height = 200;
-        setMeasuredDimension(width, height);
+
+        // Height should accommodate the radius and text size
+        int desiredW = MeasureSpec.getSize(widthMeasureSpec);
+        int desiredH = (int) (radiusPx + textSizePx * 2);
+        int w = resolveSize(desiredW, widthMeasureSpec);
+        int h = resolveSize(desiredH, heightMeasureSpec);
+        setMeasuredDimension(w, h);
+
     }
 
     @Override
     protected void onDraw(Canvas canvas) {
+
         super.onDraw(canvas);
+        if (TextUtils.isEmpty(text)) return;
+        float cx = getWidth() / 2f;
+        float cy = getHeight(); // make center below the view to get "smile" arc (curved up)
+        float r = radiusPx;
+        oval.set(cx - r, cy - r, cx + r, cy + r);
+        path.reset();
+        float sweep = clockwise ? sweepAngle : -sweepAngle;
+        path.addArc(oval, startAngle, sweep);
+        // Draw whole string along the path (centered)
+        // HOffset adjusts along path; VOffset moves away/closer to arc baseline
+        canvas.drawTextOnPath(text, path, 0f, -4f, paint);
 
-        int width = getWidth();
-        int height = getHeight();
-
-        RectF oval = new RectF(0, 0, width, height * 2);
-        arcPath.reset();
-        arcPath.addArc(oval, 180, 180);
-
-        canvas.drawTextOnPath(text.toUpperCase(), arcPath, 0, 0, textPaint);
     }
 
-    public void setHeader(String newText) {
-        this.text = (newText != null) ? newText.toUpperCase() : "";
-        requestLayout(); // If text length changes, might need to remeasure
-        invalidate();    // Redraw
-    }
-
-
-
-    public void setArcTextColor(int color) {
-        this.currTextColor = color;
-        textPaint.setColor(this.currTextColor);
-        invalidate();
-    }
-
-    public void setArcTextSize(float sizeInSp) {
-        // Convert SP to pixels
-        this.currTextSize = TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_SP, sizeInSp, getResources().getDisplayMetrics());
-        textPaint.setTextSize(this.currTextSize);
-        requestLayout();
-        invalidate();
-    }
-
-    public void setArcTypeface(Typeface typeface) {
-        this.currTypeface = typeface;
-        textPaint.setTypeface(this.currTypeface);
-        requestLayout();
-        invalidate();
-    }
-
-    public void setArcStartAngle(float angle) {
-        this.currStartAngle = angle;
-        invalidate();
-    }
-
-    public void setArcSweepAngle(float angle) {
-        this.currSweepAngle = angle;
-        invalidate();
-    }
 }
-
-
-
-

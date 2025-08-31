@@ -30,6 +30,10 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
 public class SubmitMarksFragment extends Fragment {
 
     private static final String TAG = "SubmitMarksFragment";
@@ -39,8 +43,8 @@ public class SubmitMarksFragment extends Fragment {
     private TextView submissionStatusTextView;
     private LinearLayout rowContainer;
 
-    private final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
-    private String currUserId = "testUser123";
+
+    private String currUsername = "testUser123";
 
     public SubmitMarksFragment() {}
 
@@ -50,7 +54,7 @@ public class SubmitMarksFragment extends Fragment {
         if (getArguments() != null) {
             String userIdFromArgs = getArguments().getString("USER_ID_KEY");
             if (userIdFromArgs != null && !userIdFromArgs.isEmpty()) {
-                currUserId = userIdFromArgs;
+                currUsername = userIdFromArgs;
             }
         }
     }
@@ -83,25 +87,12 @@ public class SubmitMarksFragment extends Fragment {
         int[] rowIds = {R.id.row_1, R.id.row_2, R.id.row_3, R.id.row_4, R.id.row_5, R.id.row_6, R.id.row_7};
         for (int id : rowIds) {
             View rowView = view.findViewById(id);
-            Spinner spinner = rowView.findViewById(R.id.spinner_subject);
-            EditText editText = rowView.findViewById(R.id.edit_mark);
-            TextView subjectLabel = rowView.findViewById(R.id.subject_label);
-            TextView markLabel = rowView.findViewById(R.id.mark_label);
-            ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(requireContext(), R.array.subject_list, android.R.layout.simple_spinner_item);
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            spinner.setAdapter(adapter);
-            if (poppinsFontRegular != null) {
-                subjectLabel.setTypeface(poppinsFontRegular);
-                markLabel.setTypeface(poppinsFontRegular);
-                editText.setTypeface(poppinsFontRegular);
-            }
+            wireRow(rowView);
         }
+        updatePlusButtonVisibility();
     }
 
-    private void addRow(boolean showPlusButton) {
-        LayoutInflater inflater = LayoutInflater.from(requireContext());
-        View rowView = inflater.inflate(R.layout.subject_mark_row, rowContainer, false);
-
+    private void wireRow(View rowView){
         Spinner spinner = rowView.findViewById(R.id.spinner_subject);
         EditText editText = rowView.findViewById(R.id.edit_mark);
         TextView subjectLabel = rowView.findViewById(R.id.subject_label);
@@ -116,52 +107,67 @@ public class SubmitMarksFragment extends Fragment {
         if (poppinsFontRegular != null) {
             subjectLabel.setTypeface(poppinsFontRegular);
             markLabel.setTypeface(poppinsFontRegular);
-            editText.setTypeface(poppinsFontRegular);
-        }
+            editText.setTypeface(poppinsFontRegular);}
 
-        addButton.setOnClickListener(v -> addRow(true));
-        removeButton.setOnClickListener(v -> {
+        if(addButton != null) addButton.setOnClickListener(v -> addRow(true));
+        if(removeButton != null) removeButton.setOnClickListener(v -> {
             rowContainer.removeView(rowView);
             updatePlusButtonVisibility();
         });
 
-        rowContainer.addView(rowView);
+    }
+
+    private void addRow(boolean showPlusButton) {
+        LayoutInflater inflater = LayoutInflater.from(requireContext());
+        View rowView = inflater.inflate(R.layout.subject_mark_row, rowContainer, false);
+        wireRow(rowView);
+        int submitIndex = rowContainer.indexOfChild(submitButton);
+        if (submitIndex == -1) {
+            rowContainer.addView(rowView);
+        }else{
+            rowContainer.addView(rowView, submitIndex);
+        }
+
         updatePlusButtonVisibility();
     }
 
     private void updatePlusButtonVisibility() {
-        int count = rowContainer.getChildCount();
-        for (int i = 0; i < count; i++) {
-            View row = rowContainer.getChildAt(i);
-            if (row == null) continue;
+        List<View> rows = new ArrayList<>();
+        for (int i = 0; i < rowContainer.getChildCount(); i++) {
 
+            View child = rowContainer.getChildAt(i);
+            if (child.findViewById(R.id.button_add) != null && child.findViewById(R.id.button_remove) != null) {
+                rows.add(child);
+            }
+        }
+
+        int count = rows.size();
+        for (int i = 0; i < count; i++) {
+            View row = rows.get(i);
             ImageButton addButton = row.findViewById(R.id.button_add);
             ImageButton removeButton = row.findViewById(R.id.button_remove);
-
-            if (addButton != null) {
-                addButton.setVisibility(i == count - 1 ? View.VISIBLE : View.GONE);
-            }
-            if (removeButton != null) {
-                removeButton.setVisibility(i >= 7 && i == count - 1 ? View.VISIBLE : View.GONE);
-            }
+            if (addButton != null) addButton.setVisibility(i == count - 1 ? View.VISIBLE : View.GONE);
+            if (removeButton != null) removeButton.setVisibility((count >= 7 && i == count - 1) ? View.VISIBLE : View.GONE);
         }
     }
 
     private void handleSubmitMarks() {
-        List<SubjectMarkEntry> entries = new ArrayList<>();
+        List<AcademicRecordEntry> entries = new ArrayList<>();
         boolean allInputsValid = true;
+
+        String firstItem = getResources().getStringArray(R.array.subject_list)[0];
 
         for (int i = 0; i < rowContainer.getChildCount(); i++) {
             View row = rowContainer.getChildAt(i);
             if (row == null) continue;
-
             Spinner spinner = row.findViewById(R.id.spinner_subject);
             EditText editText = row.findViewById(R.id.edit_mark);
 
-            String subject = spinner.getSelectedItem().toString();
-            String markStr = editText.getText().toString().trim();
+            if(spinner == null|| editText == null) continue;
+            String subject = spinner.getSelectedItem()!= null? spinner.getSelectedItem().toString() : "";
+            String markStr = editText.getText()!= null? editText.getText().toString().trim() : "";
 
-            if (subject.equals(getResources().getStringArray(R.array.subject_list)[0]) || markStr.isEmpty()) {
+            if (subject.isEmpty()||subject.equals(firstItem)||markStr.isEmpty()) {
                 continue;
             }
 
@@ -171,7 +177,7 @@ public class SubmitMarksFragment extends Fragment {
                     editText.setError("Enter a value between 0 and 100");
                     allInputsValid = false;
                 } else {
-                    entries.add(new SubjectMarkEntry(subject, mark));
+                    entries.add(new AcademicRecordEntry(subject, mark));
                 }
             } catch (NumberFormatException e) {
                 editText.setError("Invalid number");
@@ -184,40 +190,41 @@ public class SubmitMarksFragment extends Fragment {
             return;
         }
 
-        submitMarksToDatabase(entries);
+        sendMarksToServer(entries);
     }
 
-    private void submitMarksToDatabase(List<SubjectMarkEntry> entries) {
-        databaseExecutor.execute(() -> {
-            try (Connection conn = DatabaseConnector.connect()) {
-                if (conn == null) return;
+    private void sendMarksToServer(List<AcademicRecordEntry> entries) {
+        SubmitMarksRequest body = new SubmitMarksRequest(currUsername, entries);
 
-                try (PreparedStatement deleteStmt = conn.prepareStatement("DELETE FROM user_marks WHERE user_id = ?")) {
-                    deleteStmt.setString(1, currUserId);
-                    deleteStmt.executeUpdate();
+        CareerPathApi api = RetrofitClient.get().create(CareerPathApi.class);
+        api.submitMarks(body).enqueue(new retrofit2.Callback<ApiResponse>() {
+            @Override
+            public void onResponse(retrofit2.Call<ApiResponse> call,
+                                   retrofit2.Response<ApiResponse> response) {
+                if (!isAdded()) return;
+
+                if (response.isSuccessful() && response.body() != null && response.body().ok) {
+                    Integer aps = response.body().totalAPS; // if returned by server
+                    Toast.makeText(getContext(),
+                            "Marks submitted!" + (aps != null ? " APS: " + aps : ""),
+                            Toast.LENGTH_LONG).show();
+                } else {
+                    String msg = (response.body() != null ? response.body().message : "Server error");
+                    Toast.makeText(getContext(), "Submit failed: " + msg, Toast.LENGTH_LONG).show();
                 }
+            }
 
-                try (PreparedStatement insertStmt = conn.prepareStatement("INSERT INTO user_marks (user_id, subject_name, mark_percentage) VALUES (?, ?, ?);")) {
-                    for (SubjectMarkEntry entry : entries) {
-                        insertStmt.setString(1, currUserId);
-                        insertStmt.setString(2, entry.getSubject());
-                        insertStmt.setInt(3, entry.getMark());
-                        insertStmt.executeUpdate();
-                    }
-                }
-
-                requireActivity().runOnUiThread(() -> Toast.makeText(getContext(), "Marks submitted!", Toast.LENGTH_SHORT).show());
-
-            } catch (SQLException e) {
-                Log.e(TAG, "Error submitting marks", e);
-                requireActivity().runOnUiThread(() -> Toast.makeText(getContext(), "Database error.", Toast.LENGTH_SHORT).show());
+            @Override
+            public void onFailure(retrofit2.Call<ApiResponse> call, Throwable t) {
+                if (!isAdded()) return;
+                Toast.makeText(getContext(), "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        databaseExecutor.shutdown();
+
+
     }
-}
+
+
+

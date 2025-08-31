@@ -3,7 +3,31 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/homePageFragment">
+    app:startDestination="@id/adminHomePage">
+
+
+
+    <fragment
+        android:id="@+id/adminHomePage"
+        android:name="com.example.careerpath.AdminHomePage"
+        android:label="Admin Home"
+        tools:layout="@layout/fragment_admin_home_page">
+        <argument
+            android:name="admin"
+            app:argType="string"
+            android:defaultValue="Josh" />
+        <action
+            android:id="@+id/action_adminHomePage_to_createQuizFragment"
+            app:destination="@id/createQuizFragment" />
+        <action
+            android:id="@+id/action_adminHomePage_to_deleteUniversityOption"
+            app:destination="@id/deleteUniversityOptionFragment" />
+
+        <action
+            android:id="@+id/action_adminHomePage_to_createCourseOptionsFragment"
+            app:destination="@id/fragment_create_course_options" />
+    </fragment>
+
 
     <fragment
         android:id="@+id/homePageFragment"
@@ -46,9 +70,23 @@
         android:name="com.example.careerpath.CreateQuizFragment"
         android:label="Create Quiz"
         tools:layout="@layout/fragment_create_quiz">
-        <action
-            android:id="@+id/action_createQuizFragment_to_submitMarksFragment"
-            app:destination="@id/submitMarksFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@id/deleteUniversityOptionFragment"
+        android:name="com.example.careerpath.DeleteUniversityOption"
+        android:label="Delete University"
+        tools:layout="@layout/fragment_delete_university_option">
+
+    </fragment>
+
+    <fragment
+        android:id="@id/fragment_create_course_options"
+        android:name="com.example.careerpath.CreateCourseOptionsFragment"
+        android:label="Create Course"
+        tools:layout="@layout/fragment_create_course_options">
+
     </fragment>
 
 

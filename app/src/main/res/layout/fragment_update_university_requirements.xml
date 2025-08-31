@@ -62,6 +62,45 @@
                 android:layout_marginBottom="15dp"
                 />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SELECT THE UNIVERSITY NAME:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+
+
+            <RelativeLayout
+                android:layout_width="350dp"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:layout_marginBottom="16dp">
+
+                <Spinner
+                    android:id="@+id/spinner_university_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:popupBackground="#FFFFFF"
+                    android:padding="8dp"
+                    android:spinnerMode="dropdown"
+                    />
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:src="@drawable/baseline_keyboard_arrow_down_24"
+                    app:tint="#0F421F"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp" />
+            </RelativeLayout>
+
+
+
 
 
             <TextView
@@ -112,65 +151,99 @@
                 android:id="@+id/editText_required_aps"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:layout_marginBottom="15dp"
                 android:background="@drawable/rounded_transparent_grey"
+                android:gravity="top"
                 android:hint="Enter the required APS"
                 android:padding="12dp"
                 android:textColor="#000000"
-                android:textSize="16sp"
-                android:gravity="top"
-                android:layout_marginBottom="15dp"
-                />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="SELECT THE REQUIRED SUBJECTS:"
-                android:textColor="#0F421F"
-                android:fontFamily="@font/poppins_regular"
-                android:textSize="18sp"
-                android:layout_marginBottom="10dp"
-                />
-
-
+                android:textSize="16sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal">
+                android:orientation="vertical"
+                android:clipChildren="false"
+                android:clipToPadding="false">
 
-                <RelativeLayout
-                    android:layout_width="280dp"
-                    android:layout_height="50dp"
-                    android:background="@drawable/rounded_transparent_grey"
-                    android:layout_marginBottom="16dp">
-
-                    <Spinner
-                        android:id="@+id/spinner_required_subjects"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:popupBackground="#FFFFFF"
-                        android:padding="8dp"
-                        android:spinnerMode="dropdown"/>
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/baseline_keyboard_arrow_down_24"
-                        app:tint="#0F421F"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="10dp" />
-                </RelativeLayout>
-
-
-                <ImageButton
-                    android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:src="@drawable/ic_add_24"
-                    android:background="@null"
-                    android:layout_marginStart="20dp"/>
+                    android:text="SELECT THE REQUIRED SUBJECTS:"
+                    android:textColor="#0F421F"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="18sp"
+                    android:layout_marginBottom="10dp"
+                    />
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="90dp"
+                    android:orientation="horizontal">
+
+                    <RelativeLayout
+                        android:layout_width="280dp"
+                        android:layout_height="50dp"
+                        android:background="@drawable/rounded_transparent_grey"
+                        android:layout_marginBottom="16dp">
+
+                        <Spinner
+                            android:id="@+id/spinner_required_subjects"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:popupBackground="#FFFFFF"
+                            android:padding="8dp"
+                            android:spinnerMode="dropdown"/>
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:src="@drawable/baseline_keyboard_arrow_down_24"
+                            app:tint="#0F421F"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:layout_marginEnd="10dp" />
+
+
+                    </RelativeLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="50dp"
+                        android:layout_height="154dp"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginTop="-30dp"
+                        android:gravity="top"
+
+                        android:orientation="vertical">
+
+                        <ImageButton
+                            android:id="@+id/button_add"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_marginBottom="-10dp"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Add"
+                            android:src="@drawable/ic_add_24"
+                            app:tint="#0F421F" />
+
+                        <ImageButton
+                            android:id="@+id/button_remove"
+                            android:layout_width="40dp"
+                            android:layout_height="35dp"
+                            android:layout_marginTop="15dp"
+                            android:background="@android:color/transparent"
+                            android:contentDescription="Remove"
+                            android:src="@drawable/ic_remove"
+                            app:tint="#0F421F" />
+                    </LinearLayout>
+
+                </LinearLayout>
 
             </LinearLayout>
+
+
 
             <TextView
                 android:layout_width="match_parent"
@@ -229,7 +302,7 @@
                 style="@android:style/Widget.Button"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:text="Create"
+                android:text="Update"
                 android:textColor="#FFFFFF"
                 android:fontFamily="@font/poppins_extrabold"
                 android:textSize="18sp"

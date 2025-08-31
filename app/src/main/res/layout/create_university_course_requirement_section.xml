@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:layout_marginBottom="32dp">
+    android:layout_marginBottom="10dp">
 
 
     <!-- Card and Buttons Overlay -->
@@ -30,7 +30,7 @@
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="520dp"
+                android:layout_height="wrap_content"
                 android:orientation="vertical">
 
                 <TextView
@@ -42,7 +42,7 @@
                     android:textColor="#0F421F"/>
 
                 <LinearLayout
-                    android:layout_width="320dp"
+                    android:layout_width="345dp"
                     android:layout_height="50dp"
                     android:background="@drawable/rounded_transparent_grey"
                     android:layout_marginBottom="16dp"
@@ -55,17 +55,7 @@
                         android:popupBackground="#FFFFFF"
                         android:padding="8dp"
                         android:spinnerMode="dropdown"/>
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/baseline_keyboard_arrow_down_24"
-                        app:tint="#0F421F"
-                        />
-
                 </LinearLayout>
-
-
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -77,8 +67,9 @@
 
                 <EditText
                     android:id="@+id/editText_APS"
-                    android:layout_width="320dp"
+                    android:layout_width="345dp"
                     android:layout_height="50dp"
+                    android:layout_marginBottom="15dp"
                     android:background="@drawable/rounded_transparent_grey"
                     android:hint="Insert the required APS score"
                     android:padding="12dp"
@@ -87,72 +78,93 @@
                     android:gravity="top"/>
 
 
-                <!-- Trait Section -->
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SELECT THE REQUIRED SUBJECTS:"
-                    android:textColor="#0F421F"
-                    android:textSize="18sp"
-                    android:fontFamily="@font/poppins_regular"
-                    android:layout_marginTop="12dp"/>
-
-
-
                 <LinearLayout
-                    android:layout_width="250dp"
-                    android:layout_height="50dp"
-                    android:background="@drawable/rounded_transparent_grey"
-                    android:layout_marginBottom="16dp"
-                    android:orientation="horizontal">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:clipChildren="false"
+                    android:clipToPadding="false">
 
-                    <Spinner
-                        android:id="@+id/spinner_required_subject"
+                    <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:padding="8dp"
-                        android:popupBackground="#FFFFFF"
-                        android:spinnerMode="dropdown" />
+                        android:layout_height="wrap_content"
+                        android:text="SELECT THE REQUIRED SUBJECTS:"
+                        android:textColor="#0F421F"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textSize="18sp"
+                        android:layout_marginBottom="10dp"
+                        />
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/baseline_keyboard_arrow_down_24"
-                        app:tint="#0F421F"
-                         />
 
                     <LinearLayout
-                        android:layout_width="80dp"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical">
+                        android:layout_width="match_parent"
+                        android:layout_height="90dp"
+                        android:orientation="horizontal">
 
-                        <ImageButton
-                            android:id="@+id/button_add_required_subject"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:layout_gravity="bottom|end"
+                        <RelativeLayout
+                            android:layout_width="280dp"
+                            android:layout_height="50dp"
+                            android:background="@drawable/rounded_transparent_grey"
+                            android:layout_marginBottom="16dp">
 
-                            android:src="@drawable/ic_add_24"
-                            android:background="@android:color/transparent"
-                            app:tint="#0F421F"
-                            android:elevation="6dp"
+                            <Spinner
+                                android:id="@+id/spinner_required_subjects"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:popupBackground="#FFFFFF"
+                                android:padding="8dp"
+                                android:spinnerMode="dropdown"/>
 
-                            />
-
-                        <ImageButton
-                            android:id="@+id/button_remove_required_subject"
-                            android:layout_width="40dp"
-                            android:layout_height="40dp"
-                            android:src="@drawable/ic_remove"
-                            app:tint="#0F421F"
-                            />
-
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:src="@drawable/baseline_keyboard_arrow_down_24"
+                                app:tint="#0F421F"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:layout_marginEnd="10dp" />
 
 
+                        </RelativeLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="50dp"
+                            android:layout_height="154dp"
+                            android:layout_marginStart="25dp"
+                            android:layout_marginTop="-30dp"
+                            android:gravity="top"
+
+                            android:orientation="vertical">
+
+                            <ImageButton
+                                android:id="@+id/button_add"
+                                android:layout_width="40dp"
+                                android:layout_height="40dp"
+                                android:layout_marginBottom="-10dp"
+                                android:background="@android:color/transparent"
+                                android:contentDescription="Add"
+                                android:src="@drawable/ic_add_24"
+                                app:tint="#0F421F" />
+
+                            <ImageButton
+                                android:id="@+id/button_remove"
+                                android:layout_width="40dp"
+                                android:layout_height="35dp"
+                                android:layout_marginTop="15dp"
+                                android:background="@android:color/transparent"
+                                android:contentDescription="Remove"
+                                android:src="@drawable/ic_remove"
+                                app:tint="#0F421F" />
+                        </LinearLayout>
 
                     </LinearLayout>
 
                 </LinearLayout>
+
+
+
+
 
                 <!-- Options -->
                 <TextView
@@ -171,6 +183,7 @@
                     android:orientation="vertical">
 
                     <RadioButton
+                        android:id="@+id/radioButton_yes"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Yes"
@@ -180,6 +193,7 @@
                         android:textColor="#0F421f"/>
 
                     <RadioButton
+                        android:id="@+id/radioButton_no"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:buttonTint="#0F421F"
@@ -203,6 +217,7 @@
                     android:id="@+id/editText_insert_mark"
                     android:layout_width="320dp"
                     android:layout_height="50dp"
+                    android:layout_marginBottom="20dp"
                     android:background="@drawable/rounded_transparent_grey"
                     android:hint="Insert the required mark."
                     android:padding="12dp"
@@ -221,7 +236,7 @@
             android:layout_height="40dp"
             android:layout_gravity="bottom|start"
             android:layout_marginStart="35dp"
-            android:layout_marginBottom="15dp"
+            android:layout_marginBottom="12dp"
             android:background="@android:color/transparent"
             android:src="@drawable/ic_remove"
             app:tint="#0F421F"
@@ -234,12 +249,12 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_gravity="bottom|end"
-            android:layout_marginEnd="44dp"
-            android:layout_marginBottom="15dp"
+            android:layout_marginEnd="48dp"
+            android:layout_marginBottom="12dp"
             android:src="@drawable/ic_add_24"
             android:background="@android:color/transparent"
             app:tint="#0F421F"
             android:elevation="6dp"
            />
     </FrameLayout>
-</LinearLayout>
+</ScrollView>
