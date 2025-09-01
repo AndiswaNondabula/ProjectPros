@@ -83,7 +83,7 @@ public class AdminHomePage extends Fragment {
         ArcTextView welcomeText = view.findViewById(R.id.arcWelcome);
         Typeface poppins = ResourcesCompat.getFont(requireContext(), R.font.poppins_extrabold);
         String adminName = "Admin";
-        View createUniBtn = view.findViewById(R.id.btn_create_uni_opt);
+
 
         if(getArguments() != null){
             adminName = getArguments().getString(ARG_ADMIN_NAME, "Admin");
@@ -94,28 +94,25 @@ public class AdminHomePage extends Fragment {
         welcomeText.setTextColorInt(android.graphics.Color.parseColor("#ffbc49"));
         welcomeText.setTypeface(poppins);
         welcomeText.setRadiusDp(300f);
-        //welcomeText.setVisibility(View.VISIBLE);
-        //welcomeText.bringToFront();
-        //welcomeText.invalidate();
-        createUniBtn.setOnClickListener(v->{
-            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.adminHomePage, new CreateUniversityOptionsFragment()).addToBackStack(null).commit();
 
-        });
+
 
         View createQuizBtn = view.findViewById(R.id.button_take_quiz);
         createQuizBtn.setOnClickListener(v->{
-            NavHostFragment.findNavController(AdminHomePage.this).navigate(R.id.action_adminHomePage_to_createQuizFragment);
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateQuizFragment()).addToBackStack(null).commit();
+
+
         });
 
 
         View deleteUniBtn = view.findViewById(R.id.btn_delete_uni);
         deleteUniBtn.setOnClickListener(v->{
-            NavHostFragment.findNavController(AdminHomePage.this).navigate(R.id.action_adminHomePage_to_deleteUniversityOption);
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new DeleteUniversityOption()).addToBackStack(null).commit();
         });
 
         View btnCreateCourse = view.findViewById(R.id.btn_create_course_opt);
         btnCreateCourse.setOnClickListener(v->{
-            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.adminHomePage, new CreateCourseOptionFragment()).addToBackStack(null).commit();
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateCourseOptionFragment()).addToBackStack(null).commit();
         });
 
         View btnCreateCourseRequirement = view.findViewById(R.id.btn_create_course_req);
@@ -123,11 +120,14 @@ public class AdminHomePage extends Fragment {
             requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateUniversityRequirements()).addToBackStack(null).commit();
         });
 
+        View btnCreateUniversityOption = view.findViewById(R.id.btn_create_uni_opt);
+        btnCreateUniversityOption.setOnClickListener(v -> {
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateUniversityOptionsFragment()).addToBackStack(null).commit();
+        });
+
         View btnCreateCareer = view.findViewById(R.id.btn_create_career);
         btnCreateCareer.setOnClickListener(v->{
-            // Use Navigation Component instead of FragmentTransaction
-            NavHostFragment.findNavController(AdminHomePage.this)
-                    .navigate(R.id.action_adminHomePage_to_createCareerOptionFragment);
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateCareer()).addToBackStack(null).commit();
         });
 
         return view;
