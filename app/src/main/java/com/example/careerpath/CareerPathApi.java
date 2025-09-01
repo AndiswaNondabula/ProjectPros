@@ -46,4 +46,14 @@ public interface CareerPathApi {
 
     @POST("delete_university_from_course.php")
     Call<ApiResponse> deleteUniversityFromCourse(@Body Map<String, Integer> body);
+
+    @POST("create_university_requirements.php")
+    Call<ApiResponse> createUniversityRequirements(@Body List<UniRequirementPayload> payload);
+
+    @POST("add_career_option.php")
+    Call<ApiResponse> addCareerOption(@Body CareerOption careerOption);
+
+
+
+
 }

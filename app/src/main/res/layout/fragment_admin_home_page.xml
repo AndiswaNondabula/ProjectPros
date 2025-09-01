@@ -92,6 +92,16 @@
                 android:fontFamily="@font/poppins_regular"/>
 
             <include layout="@layout/admin_hompage_career_updates"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="COURSE OPTION UPDATE"
+                android:textColor="#0F421F"
+                android:textSize = "20sp"
+                android:fontFamily="@font/poppins_regular"/>
+
+            <include layout="@layout/admin_homepage_course_updates"/>
         </LinearLayout>
 
 

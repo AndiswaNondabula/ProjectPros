@@ -28,10 +28,10 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btn_create_course_opt"
+                    android:id="@+id/btn_create_career"
                     android:layout_width="330dp"
                     android:layout_height="50dp"
-                    android:text="Create course option"
+                    android:text="Create Career Option"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#FFFFFF"
                     android:textSize="18sp"
@@ -39,11 +39,13 @@
                     android:textAllCaps="false"
                     android:background="@drawable/rounded_submit_button"/>
 
+
+
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btn_delete_course_opt"
+                    android:id="@+id/btn_delete_uni"
                     android:layout_width="330dp"
                     android:layout_height="50dp"
-                    android:text="Delete course option"
+                    android:text="Delete Career Option"
                     android:layout_marginTop="25dp"
                     android:layout_gravity="center_horizontal"
                     android:textColor="#FFFFFF"
@@ -51,6 +53,7 @@
                     android:fontFamily="@font/poppins_bold"
                     android:textAllCaps="false"
                     android:background="@drawable/rounded_submit_button"/>
+
 
 
             </LinearLayout>

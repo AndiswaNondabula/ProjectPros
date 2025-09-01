@@ -3,26 +3,19 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/fragment_create_course_options"
-    tools:context=".CreateCourseOptionsFragment">
+    tools:context=".CreateCourseOptionFragment"
+    android:id="@+id/createCourseOptionFragment">
 
     <ImageView
         android:id="@+id/bgImage"
         android:layout_width="1000dp"
         android:layout_height="350dp"
         android:scaleType="centerCrop"
-        android:clickable="false"
-        android:focusable="false"
-        android:elevation="0dp"
         android:src="@drawable/bg_bookshelf"
         android:contentDescription="Bookshelf background" />
 
     <ImageView
         android:id="@+id/bg_yellow"
-        android:clickable="false"
-        android:focusable="false"
-        android:elevation="0dp"
         android:layout_width="match_parent"
         android:layout_height="1000dp"
         android:layout_gravity="bottom"
@@ -38,33 +31,24 @@
         android:layout_height="400dp"
         android:layout_gravity="center"
         android:layout_marginTop="-120dp"
-        android:clickable="false"
-        android:focusable="false"
-        android:elevation="0dp"
         android:contentDescription="Graduation cap"
         android:src="@drawable/ic_graduation_cap" />
 
     <ScrollView
-        android:id="@+id/form_scroll"
+        android:id="@+id/create_course_opt_scroll"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_marginTop="250dp"
-        android:layout_marginBottom="50dp"
         android:layout_alignParentTop="true"
-        android:fillViewport="true"
-        android:elevation="10dp"
         android:clipToPadding="false">
 
         <LinearLayout
-            android:id="@+id/course_form_container"
+            android:id="@+id/course_linearlayout_container"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingLeft="20dp"
             android:paddingRight="20dp"
-            android:orientation="vertical"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            >
+            android:orientation="vertical">
 
             <TextView
                 android:layout_width="match_parent"
@@ -84,7 +68,6 @@
                 android:textColor="#0F421F"
                 android:fontFamily="@font/poppins_regular"
                 android:textSize="18sp"
-                android:layout_marginBottom="0dp"
                 />
 
             <TextView
@@ -97,15 +80,19 @@
                 android:layout_marginBottom="20dp"
                 />
 
-            <include
+            <LinearLayout
                 android:id="@+id/university_offering_course_row"
-                layout="@layout/university_offering_course_row" />
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:clipChildren="false"
+                android:layout_marginBottom="20dp" />
 
             <TextView
 
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ENTER THE COURSE ID:"
+                android:text="ENTER THE COURSE CODE:"
                 android:textColor="#0F421F"
                 android:fontFamily="@font/poppins_regular"
                 android:textSize="18sp"
@@ -179,17 +166,7 @@
                 android:layout_marginBottom="10dp"
                 />
 
-            <androidx.appcompat.widget.AppCompatButton
-                style="@android:style/Widget.Button"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:text="Create"
-                android:textColor="#FFFFFF"
-                android:fontFamily="@font/poppins_extrabold"
-                android:textSize="18sp"
-                android:background="@drawable/create_button"
-                android:layout_marginBottom="20dp"
-                />
+
 
             <TextView
                 android:layout_width="match_parent"
@@ -200,8 +177,13 @@
                 android:textSize="18sp"
                 android:layout_marginBottom="10dp"/>
 
-            <include layout="@layout/bursary_link_container_row" />
-
+            <LinearLayout
+            android:id="@+id/bursary_links_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:clipChildren="false"
+            android:layout_marginBottom="20dp" />
 
 
             <androidx.appcompat.widget.AppCompatButton
@@ -214,8 +196,13 @@
                 android:fontFamily="@font/poppins_extrabold"
                 android:textSize="18sp"
                 android:background="@drawable/create_button"
-                android:layout_marginBottom="15dp"
+                android:layout_marginTop="20dp"
                 />
+
         </LinearLayout>
+
+
+
     </ScrollView>
+
 </RelativeLayout>

@@ -115,7 +115,19 @@ public class AdminHomePage extends Fragment {
 
         View btnCreateCourse = view.findViewById(R.id.btn_create_course_opt);
         btnCreateCourse.setOnClickListener(v->{
-            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.adminHomePage, new CreateCourseFragment()).addToBackStack(null).commit();
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.adminHomePage, new CreateCourseOptionFragment()).addToBackStack(null).commit();
+        });
+
+        View btnCreateCourseRequirement = view.findViewById(R.id.btn_create_course_req);
+        btnCreateCourseRequirement.setOnClickListener(v->{
+            requireActivity().getSupportFragmentManager().beginTransaction().replace(R.id.main_fragment_container, new CreateUniversityRequirements()).addToBackStack(null).commit();
+        });
+
+        View btnCreateCareer = view.findViewById(R.id.btn_create_career);
+        btnCreateCareer.setOnClickListener(v->{
+            // Use Navigation Component instead of FragmentTransaction
+            NavHostFragment.findNavController(AdminHomePage.this)
+                    .navigate(R.id.action_adminHomePage_to_createCareerOptionFragment);
         });
 
         return view;

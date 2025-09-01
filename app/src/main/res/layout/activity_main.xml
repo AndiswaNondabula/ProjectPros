@@ -43,4 +43,21 @@
         app:srcCompat="@android:drawable/ic_dialog_email"
         android:visibility="gone" /> <!-- hide for now unless needed -->
 
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/main_fragment_container"
+        android:name="com.example.careerpath.AdminHomePage"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph"/>
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/nav_hst_fragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:defaultNavHost="true"
+        app:navGraph="@navigation/nav_graph" />
+
+
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

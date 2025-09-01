@@ -25,7 +25,11 @@
 
         <action
             android:id="@+id/action_adminHomePage_to_createCourseOptionsFragment"
-            app:destination="@id/fragment_create_course_options" />
+            app:destination="@id/createCourseOptionFragment" />
+
+        <action
+            android:id="@+id/action_adminHomePage_to_createCareerOptionFragment"
+            app:destination="@id/createCareerOptionFragment" />
     </fragment>
 
 
@@ -40,7 +44,20 @@
         <action
             android:id="@+id/action_homePageFragment_to_createQuizFragment"
             app:destination="@id/createQuizFragment" />
+        <action
+            android:id="@+id/action_createCourseOptionFragment_to_createUniversityRequirements"
+            app:destination="@id/main_fragment_container" />
+
     </fragment>
+
+    <fragment
+        android:id="@+id/createCareerOptionFragment"
+        android:name="com.example.careerpath.CreateCareer"
+        android:label="Create Career"
+        tools:layout="@layout/fragment_create_career">
+
+    </fragment>
+
 
     <fragment
         android:id="@+id/submitMarksFragment"
@@ -82,10 +99,12 @@
     </fragment>
 
     <fragment
-        android:id="@id/fragment_create_course_options"
-        android:name="com.example.careerpath.CreateCourseOptionsFragment"
+        android:id="@id/createCourseOptionFragment"
+        android:name="com.example.careerpath.CreateCourseOptionFragment"
         android:label="Create Course"
-        tools:layout="@layout/fragment_create_course_options">
+        tools:layout="@layout/fragment_create_course_option">
+
+
 
     </fragment>
 

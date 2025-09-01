@@ -42,18 +42,6 @@
 
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/btn_update_uni_req"
-                    android:layout_width="330dp"
-                    android:layout_height="50dp"
-                    android:text="Update university requirements"
-                    android:layout_marginTop="25dp"
-                    android:layout_gravity="center_horizontal"
-                    android:textColor="#FFFFFF"
-                    android:textSize="18sp"
-                    android:fontFamily="@font/poppins_bold"
-                    android:textAllCaps="false"
-                    android:background="@drawable/rounded_submit_button"/>
-                <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btn_delete_uni"
                     android:layout_width="330dp"
                     android:layout_height="50dp"

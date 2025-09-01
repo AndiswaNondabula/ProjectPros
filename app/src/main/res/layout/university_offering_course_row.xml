@@ -16,7 +16,7 @@
         >
 
         <Spinner
-            android:id="@+id/spinner_university"
+            android:id="@+id/spinner_uni"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:padding="8dp"
@@ -37,30 +37,31 @@
 
 
     <LinearLayout
-        android:layout_width="50dp"
+        android:layout_width="70dp"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
+        android:layout_marginStart="0dp"
         android:layout_marginTop="0dp"
         android:gravity="top"
 
         android:orientation="vertical">
 
         <ImageButton
-            android:id="@+id/button_add"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginBottom="0dp"
-            android:background="@android:color/transparent"
+            android:id="@+id/button_add_uni"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Add"
             android:src="@drawable/ic_add_24"
             app:tint="#0F421F" />
 
         <ImageButton
-            android:id="@+id/butn_remove"
-            android:layout_width="40dp"
-            android:layout_height="35dp"
+            android:id="@+id/button_remove_uni"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center_horizontal"
             android:layout_marginTop="15dp"
-            android:background="@android:color/transparent"
+            android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Remove"
             android:src="@drawable/ic_remove"
             app:tint="#0F421F" />
