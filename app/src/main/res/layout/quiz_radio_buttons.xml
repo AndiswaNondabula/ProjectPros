@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginBottom="32dp">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" >
+
+        <RelativeLayout
+            android:layout_width="276dp"
+            android:layout_height="194dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="300dp"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/radio_group_bg"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_horizontal"
+            android:paddingTop="24dp"
+            android:paddingBottom="24dp">
+
+            <RadioGroup
+                android:id="@+id/rgQuizAnswers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <RadioButton
+                    android:id="@+id/rbStronglyAgree"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/strongly_agree"
+                    android:textColor="@drawable/radio_button_text_selector" />
+
+                <RadioButton
+                    android:id="@+id/rbAgree"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/agree"
+                    android:textColor="@drawable/radio_button_text_selector" />
+
+                <RadioButton
+                    android:id="@+id/rbNeutral"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/neutral"
+                    android:textColor="@drawable/radio_button_text_selector" />
+
+                <RadioButton
+                    android:id="@+id/rbDisagree"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/disagree"
+                    android:textColor="@drawable/radio_button_text_selector" />
+
+                <RadioButton
+                    android:id="@+id/rbStronglyDisagree"
+                    android:layout_width="match_parent"
+                    android:layout_height="28dp"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/strongly_disagree"
+                    android:textColor="@drawable/radio_button_text_selector" />
+
+
+            </RadioGroup>
+        </RelativeLayout>
+
+
+    </FrameLayout>
+
+</LinearLayout>

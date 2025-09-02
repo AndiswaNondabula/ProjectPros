@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_marginBottom="32dp"
+    android:id="@+id/button_career"
+    >
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:layout_width="380dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="220dp"
+            android:paddingBottom="24dp"
+            android:paddingTop="24dp"
+            android:background="@drawable/rounded_background"
+            android:layout_marginBottom="10dp"
+            android:layout_gravity="center_horizontal"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            android:gravity="center_horizontal">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/choose_careers_btn"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="Choose careers"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:clickable="true"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/view_chosen_careers_btn"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="View chosen careers"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:clickable="true"
+                    android:textAllCaps="false"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/view_all_courses_btn"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="View all courses"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:clickable="true"
+                    android:background="@drawable/rounded_submit_button"/>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/view_bookmarked_courses_btn"
+                    android:layout_width="300dp"
+                    android:layout_height="50dp"
+                    android:text="View bookmarked courses"
+                    android:layout_marginTop="25dp"
+                    android:layout_gravity="center_horizontal"
+                    android:textColor="#FFFFFF"
+                    android:textSize="18sp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:textAllCaps="false"
+                    android:clickable="true"
+                    android:background="@drawable/rounded_submit_button"/>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+    </FrameLayout>
+
+</LinearLayout>

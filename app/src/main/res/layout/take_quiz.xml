@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <include layout="@layout/background"/>
+
+        <TextView
+        android:id="@+id/quizTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="120dp"
+            android:layout_marginTop="187dp"
+            android:layout_marginLeft="40dp"
+        android:fontFamily="@font/poppins_bold"
+        android:text="Welcome to the Quiz!"
+        android:textColor="#1C2120"
+        android:textSize="30dp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/quizSubtitle"
+        android:layout_width="380dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="20dp"
+        android:layout_marginTop="235dp"
+        android:fontFamily="@font/poppins_italic"
+        android:text="Get Ready To Discover Your Future!"
+        android:textColor="#1C2120"
+        android:textSize="20sp"
+        android:textStyle="normal" />
+
+    <TextView
+        android:id="@+id/quizDescription"
+        android:layout_width="350dp"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="40dp"
+        android:layout_marginTop="300dp"
+        android:fontFamily="@font/poppins_regular"
+        android:text="@string/quizDescription"
+        android:textColor="#1C2120"
+        android:textSize="16sp"
+        android:textStyle="normal" />
+
+    <TextView
+        android:id="@+id/quizTipLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="380dp"
+        android:layout_marginLeft="40dp"
+        android:text="@string/quizTip"
+        android:fontFamily="@font/poppins_bold"
+        android:textColor="#1C2120"
+        android:textSize="16sp"
+        android:textStyle="normal" />
+
+    <TextView
+        android:id="@+id/quizTipDetails"
+        android:layout_width="320dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="380dp"
+        android:layout_marginLeft="80dp"
+        android:text="@string/quizTipDescription"
+        android:fontFamily="@font/poppins_regular"
+        android:textColor="#1C2120"
+        android:textSize="16sp"
+        android:textStyle="normal" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/startQuizButton"
+        android:layout_width="200dp"
+        android:layout_height="50dp"
+        android:layout_marginBottom="-170dp"
+        android:layout_gravity="center"
+        android:background="@drawable/quiz_start_now_btn_background"
+        android:text="Start now!"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/poppins_bold" />
+
+    <ImageView
+        android:layout_width="65dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="358dp"
+        android:src="@drawable/hint_icon" />
+
+    <include layout="@layout/bottom_page_nav_btns"></include>
+
+
+</FrameLayout>

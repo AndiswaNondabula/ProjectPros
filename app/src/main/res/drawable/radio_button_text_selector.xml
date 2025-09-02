@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Checked state - White text -->
+    <item android:state_checked="true" android:color="#0F421F"/> <!-- Dark green -->
+
+    <!-- Unchecked state - Dark green text -->
+    <item android:state_checked="false" android:color="#000000"/> <!-- Black -->
+
+    <!-- Default - Dark green text -->
+    <item android:color="#000000"/> <!-- black -->
+</selector>

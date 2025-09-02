@@ -1,0 +1,129 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center_horizontal">
+
+    <include layout="@layout/login_background"/>
+
+
+
+
+    <LinearLayout
+        android:id="@+id/loginForm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:layout_marginBottom="50dp"
+        android:layout_alignParentBottom="true"
+        android:gravity="center_horizontal">
+
+
+
+        <!-- login label -->
+        <TextView
+            android:id="@+id/loginTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="50dp"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Login"
+            android:textColor="#1C2120"
+            android:textSize="20pt"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="USERNAME"
+            android:textColor="#211F40"
+            android:textSize="13sp" />
+
+        <!-- username input -->
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/userinput_background"
+            android:fontFamily="@font/poppins_regular"
+            android:hint="JDB004569"
+            android:padding="10dp"
+            android:textColor="#4D4C4C"
+            android:textColorHint="#4D4C4C" />
+        <!-- password label -->
+        <TextView
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="PASSWORD"
+            android:textColor="#211F40"
+            android:textSize="13sp" />
+        <!-- password input -->
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/userinput_background"
+            android:fontFamily="@font/poppins_regular"
+            android:hint="e.g. password"
+            android:padding="10dp"
+            android:textColor="#4D4C4C"
+            android:textColorHint="#4D4C4C" />
+        <!-- forgot password label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="4dp"
+            android:clickable="true"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Forgot password?"
+            android:textColor="#211F40"
+            android:textSize="13sp" />
+
+        <!-- login button -->
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnLogin"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:background="@drawable/button_background"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Login"
+            android:textColor="#FFFFFF"
+            android:textSize="8pt" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="@string/dont_have_an_account"
+            android:textColor="#211F40"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/signUp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="0dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/poppins_regular"
+            android:text="@string/sign_up_login"
+            android:textColor="#211F40"
+            android:textSize="13sp" />
+
+
+    </LinearLayout>
+</RelativeLayout>
+
