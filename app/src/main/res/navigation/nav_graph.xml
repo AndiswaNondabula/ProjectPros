@@ -3,9 +3,20 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_graph"
-    app:startDestination="@id/adminHomePage">
+    app:startDestination="@id/loginFragment">
 
 
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.careerpath.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/login_page" />
+
+    <fragment
+        android:id="@+id/UserHomePageFragment"
+        android:name="com.example.careerpath.HomePageFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home" />
 
     <fragment
         android:id="@+id/adminHomePage"
@@ -43,13 +54,49 @@
         android:id="@+id/homePageFragment"
         android:name="com.example.careerpath.HomePageFragment"
         android:label="Home"
-        tools:layout="@layout/fragment_home_page">
+        tools:layout="@layout/fragment_home">
         <action
             android:id="@+id/action_homePageFragment_to_submitMarksFragment"
             app:destination="@id/submitMarksFragment" />
 
+        <action
+            android:id="@+id/action_homePageFragment_to_updateMarksFragment"
+            app:destination="@id/updateMarksFragment" />
+
+        <action
+            android:id="@+id/action_homePageFragment_to_takeQuizFragment"
+            app:destination="@id/takeQuizFragment" />
+
 
     </fragment>
+
+    <fragment
+        android:id="@+id/takeQuizFragment"
+        android:name="com.example.careerpath.QuizHomeFragment"
+        android:label="Take Quiz"
+        tools:layout="@layout/take_quiz">
+
+        <action
+            android:id="@+id/action_takeQuizFragment_to_quizFragment"
+            app:destination="@id/quizFragment" />
+
+        <action
+            android:id="@+id/action_takeQuizFragment_to_quizResultsFragment"
+            app:destination="@id/quizResultsFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/quizResultsFragment"
+        android:name="com.example.careerpath.QuizCompletionFragment"
+        android:label="Quiz Results"
+        tools:layout="@layout/activity_quiz_completion"></fragment>
+
+    <fragment
+        android:id="@+id/quizFragment"
+        android:name="com.example.careerpath.QuizFragment"
+        android:label="Quiz"
+        tools:layout="@layout/quiz_activity"></fragment>
+
 
     <fragment
         android:id="@+id/createCareerOptionFragment"

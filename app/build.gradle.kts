@@ -63,6 +63,7 @@ dependencies {
     implementation(libs.core.ktx)
     implementation(libs.firebase.crashlytics.buildtools)
     implementation(libs.media3.common)
+    implementation(libs.volley)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)

@@ -16,6 +16,14 @@
         android:src="@drawable/bg_bookshelf"
         android:contentDescription="Bookshelf background" />
 
+    <ImageButton
+        android:id="@+id/btn_logout_admin"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:src="@drawable/btn_logout"
+        android:background="@android:color/transparent"
+        />
+
     <ImageView
         android:id="@+id/bg_yellow"
         android:layout_width="match_parent"

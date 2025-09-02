@@ -28,7 +28,7 @@
                 android:orientation="vertical">
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button_take_quiz"
+                    android:id="@+id/button_submit_marks"
                     android:layout_width="300dp"
                     android:layout_height="50dp"
                     android:text="Submit marks"
@@ -53,7 +53,7 @@
                     android:background="@drawable/rounded_submit_button"/>
 
                 <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/button_view_career_options"
+                    android:id="@+id/button_take_quiz"
                     android:layout_width="300dp"
                     android:layout_height="50dp"
                     android:text="Take quiz"

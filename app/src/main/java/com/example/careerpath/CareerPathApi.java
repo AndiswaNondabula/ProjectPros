@@ -5,11 +5,14 @@ import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.Field;
 import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.Headers;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 public interface CareerPathApi {
@@ -53,7 +56,28 @@ public interface CareerPathApi {
     @POST("add_career_option.php")
     Call<ApiResponse> addCareerOption(@Body CareerOption careerOption);
 
+    @POST("users/register")
+    Call<String> registerUser(@Body UserProfile user);
 
+    @POST("users/login")
+    Call<ApiResponse> loginUser(@Body  Login login);
+
+    @PUT("users/update/{username}")
+    Call<String> updateProfile(@Path("username") String username, @Body UserProfile user);
+
+    @DELETE("users/delete/{username}")
+    Call<String> deleteProfile(@Path("username") String username);
+
+    @POST("aps/calculate/{username}")
+    Call<String> calculateAPS(@Path("username") String username);
+
+
+
+    @POST("marks/submit")
+    Call<String> submitMarks(@Body com.example.careerpath.SubmitMarksFragment submission);
+
+    @POST("users/login") // Must match your API endpoint
+    Call<ApiResponse> login(@Body Login request);
 
 
 }
