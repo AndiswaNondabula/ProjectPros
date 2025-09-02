@@ -24,7 +24,23 @@ public class HomeActivity extends AppCompatActivity {
             return insets;
         });
 
+        //starting 'Take Quiz' home page
+        Button takeQuizButton = findViewById(R.id.button_take_quiz);
+        takeQuizButton.setOnClickListener(v -> {
+            startActivity(new Intent(this, QuizStartActivity.class));
+        });
 
+        //starting 'Careers and Courses' home page
+        Button careersAndCoursesBtn = findViewById(R.id.button_careers_and_courses);
+        careersAndCoursesBtn.setOnClickListener(v -> {
+            startActivity(new Intent(this, CareersAndCoursesActivity.class));
+        });
+
+        //going to 'Profile Activity' if user presses profile icon
+        ImageView profileIcon = findViewById(R.id.profileButton);
+        profileIcon.setOnClickListener(v -> {
+            startActivity(new Intent(this, ProfileActivity.class));
+        });
 
 
     }

@@ -68,6 +68,7 @@
             app:destination="@id/takeQuizFragment" />
 
 
+
     </fragment>
 
     <fragment
@@ -164,8 +165,9 @@
 
     </fragment>
 
-
-
-
+    <fragment
+        android:id="@id/profileFragment"
+        android:name="com.example.careerpath.ProfileFragment"
+        android:label="Profile" />
 
 </navigation>

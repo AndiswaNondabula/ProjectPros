@@ -116,6 +116,29 @@
             android:textColorHint="#4D4C4C"
             android:fontFamily="@font/poppins_regular"/>
 
+        <!-- username label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="4dp"
+            android:text="@string/username"
+            android:textColor="#0F421F"
+            android:textSize="15sp"
+            android:fontFamily="@font/poppins_regular"/>
+
+        <!-- username input -->
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/userinput_background"
+            android:hint="@string/username_hint"
+            android:padding="10dp"
+            android:textColor="#4D4C4C"
+            android:textColorHint="#4D4C4C"
+            android:fontFamily="@font/poppins_regular"/>
+
         <!-- email label -->
         <TextView
             android:layout_width="match_parent"

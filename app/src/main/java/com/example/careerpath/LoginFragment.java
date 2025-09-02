@@ -98,13 +98,10 @@ public class LoginFragment extends Fragment {
                 progressDialog.dismiss();
                 try {
                     JSONObject jsonResponse = new JSONObject(response);
-                    if (jsonResponse.getString("status").equals("success")) {
-                        // Extract data
-                        String userType = jsonResponse.getString("userType");
-                        String username = jsonResponse.getString("username");
+                    if (jsonResponse.optString("status").equals("success")) {
+                        String userType = jsonResponse.optString("userType", "user");
+                        String username = jsonResponse.optString("username", "");
 
-
-                        // Save session
                         saveUserSession(username, userType);
 
                         Toast.makeText(requireContext(),
@@ -112,8 +109,9 @@ public class LoginFragment extends Fragment {
 
                         navigateBasedOnRole();
                     } else {
+                        String errorMsg = jsonResponse.optString("message", "Unknown error");
                         Toast.makeText(requireContext(),
-                                jsonResponse.getString("message"), Toast.LENGTH_LONG).show();
+                                "Error: " + errorMsg, Toast.LENGTH_LONG).show();
                     }
                 } catch(JSONException e){
                     Log.e("LoginError", "JSON parsing error: " + e.getMessage()); // Log the error message"
