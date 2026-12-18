@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".CreateCourseOptionFragment"
+    android:id="@+id/createCourseOptionFragment">
+
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="60dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-120dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <ScrollView
+        android:id="@+id/create_course_opt_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="250dp"
+        android:layout_alignParentTop="true"
+        android:clipToPadding="false">
+
+        <LinearLayout
+            android:id="@+id/course_linearlayout_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Create Course Option"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textSize="20sp"
+                android:gravity="center_horizontal"
+                android:layout_marginBottom="15dp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="SELECT UNIVERSITY:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Select the universities that offer this course:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="14sp"
+                android:layout_marginBottom="20dp"
+                />
+
+            <LinearLayout
+                android:id="@+id/university_offering_course_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:clipChildren="false"
+                android:layout_marginBottom="20dp" />
+
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ENTER THE COURSE CODE:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+            <EditText
+                android:id="@+id/et_course_code"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:hint="SCI-BSC-CS"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="15dp"/>
+            <TextView
+
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ENTER THE DEGREE TYPE:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+            <EditText
+                android:id="@+id/et_degree_type"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:hint="BEng"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="15dp"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ENTER THE NAME OF THE COURSE:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"
+                />
+
+            <EditText
+                android:id="@+id/et_course_name"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/rounded_transparent_grey"
+                android:hint="Civil Engineering"
+                android:padding="12dp"
+                android:textColor="#000000"
+                android:textSize="16sp"
+                android:gravity="top"
+                android:layout_marginBottom="15dp"
+                />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="Select the career choice asscociated with the degree:"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/career_select_container"
+                android:layout_marginBottom="16dp"
+                android:orientation="vertical">
+
+            </LinearLayout>
+
+
+
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:text="ENTER THE BURSARY LINK(S):"
+                android:textColor="#0F421F"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="18sp"
+                android:layout_marginBottom="10dp"/>
+
+            <LinearLayout
+            android:id="@+id/bursary_links_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:clipChildren="false"
+            android:layout_marginBottom="20dp" />
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_save_course"
+                style="@android:style/Widget.Button"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="Save Course"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/poppins_extrabold"
+                android:textSize="18sp"
+                android:background="@drawable/create_button"
+                android:layout_marginTop="20dp"
+                />
+
+        </LinearLayout>
+
+
+
+    </ScrollView>
+
+</RelativeLayout>

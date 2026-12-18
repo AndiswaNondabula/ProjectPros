@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/create_career_container"
+    >
+
+    <ImageView
+        android:id="@+id/bgImage"
+        android:layout_width="1000dp"
+        android:layout_height="350dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_bookshelf"
+        android:contentDescription="Bookshelf background" />
+
+    <ImageView
+        android:id="@+id/bg_yellow"
+        android:layout_width="match_parent"
+        android:layout_height="1000dp"
+        android:layout_gravity="bottom"
+        android:layout_marginTop="100dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_circle"
+        android:contentDescription="Yellow header shape" />
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-140dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/careers_title" />
+
+    <ImageView
+        android:layout_width="400dp"
+        android:layout_height="400dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="-60dp"
+        android:contentDescription="Graduation cap"
+        android:src="@drawable/ic_graduation_cap" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="800dp"
+        android:layout_marginTop="280dp"
+        android:layout_alignParentTop="true"
+        android:clipToPadding="false"
+
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="10dp"
+            android:id="@+id/careers_list"
+            >
+
+
+        </LinearLayout>
+
+
+
+
+
+
+
+    </ScrollView>
+
+
+</RelativeLayout>

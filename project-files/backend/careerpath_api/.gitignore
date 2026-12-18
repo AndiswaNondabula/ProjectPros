@@ -1,0 +1,8 @@
+# Local mail credentials and generated dependencies
+mail_config.local.php
+vendor/
+*.log
+php_log.txt
+.env
+.env.*
+!.env.example

@@ -1,0 +1,125 @@
+<resources>
+    <string name="app_name">CareerPath</string>
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="lorem_ipsum">Lorem ipsum sit amet, consectetur adipiscing elit.</string>
+    <string name="action_settings">Settings</string>
+
+
+    <string-array name="subject_list">
+        <item>Select Subject</item>
+        <item></item>
+        <!-- Languages -->
+        <item>English Home Language</item>
+        <item>English First Additional Language</item>
+        <item>Afrikaans Home Language</item>
+        <item>Afrikaans First Additional Language</item>
+        <item>IsiXhosa Home Language</item>
+        <item>IsiXhosa First Additional Language</item>
+        <item>IsiZulu Home Language</item>
+        <item>IsiZulu First Additional Language</item>
+        <item>Sesotho Home Language</item>
+        <item>Sesotho First Additional Language</item>
+        <item>Setswana Home Language</item>
+        <item>Setswana First Additional Language</item>
+        <item>Xitsonga Home Language</item>
+        <item>Xitsonga First Additional Language</item>
+        <item>Tshivenda Home Language</item>
+        <item>Tshivenda First Additional Language</item>
+
+        <!-- Core -->
+        <item>Mathematics</item>
+        <item>Mathematical Literacy</item>
+        <item>Life Orientation</item>
+
+        <!-- Sciences -->
+        <item>Physical Sciences</item>
+        <item>Life Sciences</item>
+        <item>Agricultural Sciences</item>
+        <item>Computer Applications Technology (CAT)</item>
+        <item>Information Technology (IT)</item>
+
+        <!-- Commerce -->
+        <item>Accounting</item>
+        <item>Business Studies</item>
+        <item>Economics</item>
+
+        <!-- Humanities -->
+        <item>Geography</item>
+        <item>History</item>
+        <item>Religion Studies</item>
+
+        <!-- Arts -->
+        <item>Visual Arts</item>
+        <item>Dramatic Arts</item>
+        <item>Music</item>
+        <item>Dance Studies</item>
+
+        <!-- Practical / Technical -->
+        <item>Consumer Studies</item>
+        <item>Hospitality Studies</item>
+        <item>Tourism</item>
+        <item>Agricultural Management Practices</item>
+        <item>Engineering Graphics and Design (EGD)</item>
+        <item>Mechanical Technology</item>
+        <item>Electrical Technology</item>
+        <item>Civil Technology</item>
+        <item>Technical Mathematics</item>
+        <item>Technical Sciences</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+
+
+    <string name="create_new_account">CREATE NEW ACCOUNT</string>
+    <string name="already_registered">Already registered?</string>
+    <string name="name">NAME</string>
+    <string name="name_hint">Jiara</string>
+    <string name="surname">SURNAME</string>
+    <string name="surname_hint">Martins</string>
+    <string name="email">EMAIL</string>
+    <string name="email_hint">Email address</string>
+    <string name="phone_number">PHONE NUMBER</string>
+    <string name="phoneNo_hint">Phone number</string>
+    <string name="password">PASSWORD</string>
+    <string name="password_hint">password</string>
+    <string name="date_of_birth">DATE OF BIRTH</string>
+    <string name="sign_up">Sign up!</string>
+    <string name="bookshelf_background">Bookshelf background</string>
+    <string name="yellow_header_shape">Yellow header shape</string>
+    <string name="back_arrow">back arrow</string>
+    <string name="dont_have_an_account">Don\'t have an account?</string>
+    <string name="sign_up_login">
+<u>Sign up!</u>
+</string>
+    <string name="career_path">CAREER PATH</string>
+    <string name="log_in_here">
+<u>Log in here.</u>
+</string>
+    <string name="dd_mm_yyyy">DD-MM-YYYY</string>
+    <string name="grade">GRADE</string>
+    <string name="quizDescription">"This quiz is designed to help you explore careers that match your personality, interests and strengths. "</string>
+    <string name="quizTip">
+<u>Tip:</u>
+</string>
+    <string name="quizTipDescription">"Find a quiet, distraction-free space so you can reflect and answer honestly. \nTake your time and trust the process- your journey starts here. "</string>
+    <string name="career_choice_description">The career choices displayed are personalized based on your APS score and your responses to the personality quiz. We’ve matched your academic potential and interests with career fields that best suit your skills, values, and preferences.\n</string>
+    <string name="username">USERNAME</string>
+    <string name="username_hint">user123</string>
+    <!--  TODO: Remove or change this placeholder text  -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="update_profile">Update Profile</string>
+    <string name="strongly_agree">Strongly Agree</string>
+    <string name="agree">Agree</string>
+    <string name="neutral">Neutral</string>
+    <string name="disagree">Disagree</string>
+    <string name="strongly_disagree">Strongly Disagree</string>
+    <string name="delete_profile">Delete Profile</string>
+    <string name="choose_career_options_s">Choose career options(s):</string>
+    <string name="select_the_careers_you_are_interested_in_my_ticking_the_box">Select the careers you are interested in my ticking the box:</string>
+    <string name="save_career_choices">Save Career Choices</string>
+    <string name="quiz_completion_msg">You have successfully completed your quiz attempt! Your quiz report can be viewed on the homepage.</string>
+    <string name="delete">Delete</string>
+    <string name="delete_previous_quiz_attempt">Delete previous quiz attempt?</string>
+
+
+</resources>
