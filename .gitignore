@@ -13,3 +13,41 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# CareerPath: generated Android / Gradle files
+.gradle/
+.kotlin/
+**/build/
+**/out/
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Local machine and editor state
+.idea/
+*.iml
+local.properties
+.DS_Store
+Thumbs.db
+
+# Generated apps, debug output and signing material
+*.apk
+*.aab
+*.class
+*.hprof
+*.log
+*.jks
+*.keystore
+keystore.properties
+
+# Local environment credentials
+.env
+.env.*
+!.env.example
+
+# Keep gradle/wrapper/gradle-wrapper.jar tracked.
+
+# Backend local mail credentials and generated dependencies
+**/mail_config.local.php
+**/vendor/
+**/php_log.txt

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:background="@drawable/popup_background">
+
+    <TextView
+        android:id="@+id/tvDialogMsg"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Custom message will appear here"
+        android:fontFamily="@font/poppins_regular"
+        android:textSize="15sp"
+        android:gravity="center"
+        android:textColor="@color/black"
+        android:paddingBottom="16dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center" >
+
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/positiveBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_background"
+            android:text="Yes"
+            android:textColor="@color/white"
+            android:fontFamily="@font/poppins_bold"
+            android:layout_margin="4dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/negativeBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/button_background"
+            android:text="No"
+            android:textColor="@color/white"
+            android:fontFamily="@font/poppins_bold"
+            android:layout_margin="4dp"/>
+
+
+
+
+    </LinearLayout>
+
+
+</LinearLayout>
